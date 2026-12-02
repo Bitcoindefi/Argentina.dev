@@ -2,10 +2,7 @@
 // de su sitio. Solo responde por los sitios de esta lista; para sumar uno,
 // agregá su clave acá y usala en index.html como /api/preview?c=<clave>.
 const SITIOS = {
-  devros: 'https://www.meetup.com/es-ES/DevRos/',
-  codear: 'https://codear.org/',
   aitinkerers: 'https://cordoba.aitinkerers.org/',
-  mendoza: 'https://www.meetup.com/es/dev-dev-ops-Mendoza/',
   larioja: 'https://nerdearla.com/en/blog/build-la-rioja-2026/',
   boyaca: 'https://boyaca-dev.org/',
 };
