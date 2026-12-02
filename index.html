@@ -602,7 +602,7 @@ sonido.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted)vi
 
 // Vistas previas automáticas: si el sitio de la comunidad no entrega imagen, queda un cartel en su lugar.
 const sinPreview=img=>{const v=document.createElement('span');v.className='vacio auto';v.innerHTML='<svg class="sol" aria-hidden="true"><use href="#sol"/></svg>Abrí el sitio para verlo';img.replaceWith(v)};
-document.querySelectorAll('img[data-auto]').forEach(img=>{if(img.complete&&img.naturalWidth===0&&img.loading!=='lazy')sinPreview(img);else img.addEventListener('error',()=>sinPreview(img),{once:true})});
+document.querySelectorAll('img[data-auto]').forEach(img=>{if(img.complete&&img.naturalWidth===0)sinPreview(img);else img.addEventListener('error',()=>sinPreview(img),{once:true})});
 
 // Evento destacado: cuando pasa la fecha deja de anunciarse como próximo.
 document.querySelectorAll('.prox[data-fin]').forEach(e=>{if(new Date(e.dataset.fin+'T23:59:59-03:00')<new Date()){e.style.borderColor='var(--linea)';e.querySelector('[data-estado]').textContent='Ya pasó';e.querySelector('[data-cta]').textContent='Ver ↗'}});
