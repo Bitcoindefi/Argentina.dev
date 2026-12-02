@@ -21,13 +21,14 @@ La red que une a las comunidades .dev de todas las provincias argentinas.
 
 ## Cómo sumar o corregir una comunidad
 
-1. Agregá su tarjeta (`<article class="com">`) en `index.html`, dentro de la sección `#comunidades`. Copiá el formato de una existente.
+1. Agregá su ficha (`<article class="com" id="c-...">`) en `index.html`, dentro de la sección `#comunidades`. Copiá el formato de una existente.
 2. Si tiene logo, subilo a `logos/` como `.webp` cuadrado (72×72).
-3. Si tiene sitio, subí una captura de su portada a `previews/` como `.jpg` de 800×420. Otra opción, sin captura: agregá su sitio a la lista `SITIOS` de `api/preview.js` y usá `/api/preview?c=<clave>` como imagen, con el atributo `data-auto`. Si no tiene, copiá una tarjeta con "Sitio en camino".
-4. Actualizá las cifras de la lista `.cifras`, arriba de todo.
-5. Abrí un pull request.
+3. Si tiene sitio, subí una captura de su portada a `previews/` como `.jpg` de 800×420. Otra opción, sin captura: agregá su sitio a la lista `SITIOS` de `api/preview.js` y usá `/api/preview?c=<clave>` como imagen, con el atributo `data-auto`. Si no tiene sitio, va en la lista (`<ul class="lista">`) que está debajo de las fichas.
+4. Encendé su provincia en el mapa del inicio (`<svg class="mapa">`): en el `<a class="nodo falta">` de esa provincia cambiá `falta` por `dev` (o `aliada`), poné `href="#c-..."` y quitá `data-prov`. Copiá los círculos de una provincia que ya esté encendida. Si conecta con otra provincia, agregá una `<line class="arista">`.
+5. Actualizá los números de la leyenda (`.leyenda`) y quitá la provincia de los botones de `#sumar`.
+6. Abrí un pull request.
 
-Para sumar un evento que ya pasó, agregá un `<li class="ev">` en la sección `#eventos`. El próximo evento va en el `<article class="prox">`: cambiá la fecha visible y `data-fin` (AAAA-MM-DD). Cuando pasa esa fecha, la tarjeta deja de anunciarse como próxima sola.
+Para sumar un evento que ya pasó, agregá un `<li>` en la lista `.agenda` de la sección `#eventos`. El próximo evento va en el `<article class="prox">`: cambiá la fecha visible y `data-fin` (AAAA-MM-DD). Cuando pasa esa fecha, deja de anunciarse como próximo solo.
 
 También se puede usar el formulario del sitio: https://argentinadev.vercel.app/#sumar
 
