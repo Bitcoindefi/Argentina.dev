@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argentina.dev · Todas las comunidades .dev de Argentina</title>
+<meta name="description" content="Argentina.dev unifica a las comunidades .dev de todas las provincias argentinas.">
+<meta property="og:title" content="Argentina.dev">
+<meta property="og:description" content="Todas las comunidades .dev de Argentina, unidas.">
+<meta property="og:image" content="/logo.svg">
+<meta name="theme-color" content="#0C1220">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nata+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--celeste:#74ACDF;--noche:#0C1220;--nube:#E4EEF8;--sol:#F5C451;--menta:#AAEEDB;--arena:#EEECAA;--violeta:#DDAAEE;--rosa:#EEAABD;--panel:#141C2E;--linea:#1F2A40;--suave:#B9C6D8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:var(--nube);font-family:"Nata Sans",system-ui,sans-serif;font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.sol{--ray:var(--celeste);--code:var(--noche);--borde:none}
+nav{border-bottom:1px solid var(--linea);position:relative;z-index:2}
+nav .wrap{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.marca span{font-weight:300;color:var(--celeste)}
+.links{display:flex;gap:6px 22px;flex-wrap:wrap;margin-left:auto;font-weight:600;font-size:15px}
+.links a:hover{color:var(--celeste)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--celeste);color:var(--noche)}
+.btn.pri:hover{background:#8CBCE6}
+.btn.sec{border:1.5px solid var(--linea);color:var(--nube)}
+.btn.sec:hover{border-color:var(--celeste)}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:96px 0 104px;border-bottom:1px solid var(--linea)}
+.hero .txt{flex:1 1 540px;display:flex;flex-direction:column;gap:24px}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--celeste)}
+h1{font-size:clamp(52px,8vw,100px);line-height:.95;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:clamp(19px,2vw,22px);font-weight:300;max-width:580px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;padding-top:8px}
+.hero .art{flex:0 1 380px;display:flex;flex-direction:column;align-items:center;gap:18px;margin:0 auto}
+.wordmark{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.01em;line-height:1}
+.wordmark span{font-weight:300;color:var(--celeste)}
+.hero .art svg{width:min(340px,72vw);height:auto;animation:gira 90s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.hero .art .code{animation:contra 90s linear infinite;transform-origin:60px 60px}
+@keyframes contra{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.hero .art svg,.hero .art .code{animation:none}}
+section{padding-top:104px}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.num{font-size:14px;font-weight:600;color:var(--celeste)}
+h2{font-size:clamp(38px,5vw,52px);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+.head p{font-size:18px;font-weight:300;max-width:660px;color:var(--suave)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--panel);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;min-height:230px}
+.card svg{width:44px;height:44px}
+.card h3{font-size:24px;font-weight:800}
+.card p{font-weight:300;color:var(--suave)}
+.nodos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.nodo{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:600;min-height:52px}
+.nodo .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--suave);flex:none}
+.coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.com{background:var(--panel);border:1px solid var(--linea);border-top:3px solid var(--sol);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.com .prov{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--celeste)}
+.com h3{font-size:26px;font-weight:800}
+.com p{font-weight:300;color:var(--suave)}
+.clink{margin-top:auto;padding-top:8px;font-weight:600;color:var(--sol)}
+a.clink:hover{color:var(--nube)}
+.clink.muted{color:var(--suave);font-weight:400}
+.sub{font-size:22px;font-weight:800;margin:56px 0 18px}
+.subp{color:var(--suave);font-weight:300;margin:-8px 0 20px}
+.com.ali{border-top-color:var(--celeste)}
+.com.ali h3{font-size:22px}
+.com.reg{border-top-color:var(--menta)}
+.com.reg h3{font-size:22px}
+.com .top{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:50%;flex:none;background:var(--linea)}
+.logo.ph{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--suave)}
+.evs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.ev{background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.ev>div{flex:1 1 260px}
+.ev .fecha{font-weight:800;color:var(--sol);min-width:150px}
+.ev .evcom{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--celeste)}
+.ev h3{font-size:22px;font-weight:600}
+.ev .clink{margin:0;padding:0}
+.ev.prox{border-color:var(--sol)}
+.form{background:var(--panel);border:1px solid var(--linea);border-radius:24px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:28px}
+.tipo{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tipo legend{font-weight:800;font-size:20px;margin-bottom:14px;padding:0}
+.op{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--linea);border-radius:16px;padding:16px;cursor:pointer}
+.op:has(input:checked){border-color:var(--sol);background:#1A2338}
+.op input{accent-color:var(--sol);width:20px;height:20px;margin:2px 0 0;flex:none}
+.op span{display:flex;flex-direction:column;gap:2px;font-weight:300;color:var(--suave);font-size:15px}
+.op b{font-weight:600;color:var(--nube);font-size:16px}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 20px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo.full{grid-column:1/-1}
+.campo label{font-weight:600;font-size:15px}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:16px;color:var(--nube);background:var(--noche);border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.campo textarea{resize:vertical}
+.campo input::placeholder,.campo textarea::placeholder{color:#7F8DA3}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--celeste);box-shadow:0 0 0 3px rgba(116,172,223,.25)}
+.campo .err{display:none;color:#F4A3A3;font-size:14px}
+.campo.mal input,.campo.mal select,.campo.mal textarea{border-color:#F4A3A3}
+.campo.mal .err{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.check{display:flex;gap:12px;align-items:flex-start;color:var(--suave);font-weight:300}
+.check input{accent-color:var(--sol);width:20px;height:20px;margin:2px 0 0;flex:none}
+.enviar{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.enviar button{border:0;cursor:pointer;font-family:inherit}
+.enviar button:disabled{opacity:.6;cursor:wait}
+.estado{font-weight:600}
+.estado.ok{color:var(--menta)}
+.estado.error{color:#F4A3A3}
+.valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.valor{border-top:3px solid var(--c);padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.valor h3{font-size:28px;font-weight:800}
+.valor p{font-weight:300;color:var(--suave);font-size:17px}
+.cta{margin-top:104px;background:var(--celeste);color:var(--noche);border-radius:28px;padding:clamp(36px,6vw,72px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;overflow:hidden;position:relative}
+.cta .t{flex:1 1 460px;display:flex;flex-direction:column;gap:16px;position:relative}
+.cta h2{color:var(--noche)}
+.cta p{font-size:19px;font-weight:400;max-width:560px}
+.cta .btn.pri{background:var(--noche);color:var(--nube)}
+.cta .btn.sec{border-color:var(--noche);color:var(--noche)}
+.cta .bg{position:absolute;right:-90px;bottom:-110px;width:420px;opacity:.18;--ray:var(--noche);--code:var(--celeste)}
+footer{margin-top:96px;border-top:1px solid var(--linea);padding:36px 0 56px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--suave);font-size:15px}
+footer a:hover{color:var(--celeste)}
+.reveal{opacity:0;transform:translateY(24px) scale(1.02);filter:blur(6px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1)}
+.reveal.on{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none}}
+@media (max-width:640px){.links{margin-left:0;width:100%} .hero{padding:56px 0 72px} section{padding-top:80px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="sol" viewBox="0 0 120 120">
+<path d="M54.9 30.4 L60.0 3.0 L65.1 30.4 Z M67.8 31.0 L78.0 16.6 L75.0 34.0 Z M77.3 35.5 L100.3 19.7 L84.5 42.7 Z M86.0 45.0 L103.4 42.0 L89.0 52.2 Z M89.6 54.9 L117.0 60.0 L89.6 65.1 Z M89.0 67.8 L103.4 78.0 L86.0 75.0 Z M84.5 77.3 L100.3 100.3 L77.3 84.5 Z M75.0 86.0 L78.0 103.4 L67.8 89.0 Z M65.1 89.6 L60.0 117.0 L54.9 89.6 Z M52.2 89.0 L42.0 103.4 L45.0 86.0 Z M42.7 84.5 L19.7 100.3 L35.5 77.3 Z M34.0 75.0 L16.6 78.0 L31.0 67.8 Z M30.4 65.1 L3.0 60.0 L30.4 54.9 Z M31.0 52.2 L16.6 42.0 L34.0 45.0 Z M35.5 42.7 L19.7 19.7 L42.7 35.5 Z M45.0 34.0 L42.0 16.6 L52.2 31.0 Z" fill="var(--ray)" stroke="var(--borde)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="60" cy="60" r="29" fill="var(--ray)" stroke="var(--borde)" stroke-width="2.5"/>
+<path class="code" d="M49 50 L40 60 L49 70 M64 47 L56 73 M71 50 L80 60 L71 70" fill="none" stroke="var(--code)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+</svg>
+
+<nav>
+<div class="wrap">
+<a class="marca" href="#" aria-label="Argentina.dev, inicio"><svg class="sol" width="34" height="34" aria-hidden="true"><use href="#sol"/></svg>Argentina<span>.dev</span></a>
+<div class="links"><a href="#que-hacemos">Qué hacemos</a><a href="#nodos">Comunidades</a><a href="#eventos">Eventos</a><a href="#sumar">Sumate</a></div>
+</div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+<div class="txt">
+<p class="kicker reveal">Todas las .dev de Argentina, unidas</p>
+<h1 class="reveal">Una sola comunidad, todas las provincias.</h1>
+<p class="lead reveal">Argentina.dev unifica a las comunidades .dev de cada provincia. Cada una mantiene su identidad y su agenda, y juntas comparten eventos, mentorías, hackatones y código abierto.</p>
+<div class="ctas reveal"><a class="btn pri" href="#sumar">Sumá tu comunidad</a><a class="btn sec" href="#nodos">Ver comunidades</a></div>
+</div>
+<div class="art reveal">
+<svg viewBox="0 0 120 120" role="img" aria-label="Símbolo de Argentina.dev: sol de mayo con signo de código" style="--ray:var(--celeste);--code:var(--noche);--borde:var(--sol)">
+<path d="M54.9 30.4 L60.0 3.0 L65.1 30.4 Z M67.8 31.0 L78.0 16.6 L75.0 34.0 Z M77.3 35.5 L100.3 19.7 L84.5 42.7 Z M86.0 45.0 L103.4 42.0 L89.0 52.2 Z M89.6 54.9 L117.0 60.0 L89.6 65.1 Z M89.0 67.8 L103.4 78.0 L86.0 75.0 Z M84.5 77.3 L100.3 100.3 L77.3 84.5 Z M75.0 86.0 L78.0 103.4 L67.8 89.0 Z M65.1 89.6 L60.0 117.0 L54.9 89.6 Z M52.2 89.0 L42.0 103.4 L45.0 86.0 Z M42.7 84.5 L19.7 100.3 L35.5 77.3 Z M34.0 75.0 L16.6 78.0 L31.0 67.8 Z M30.4 65.1 L3.0 60.0 L30.4 54.9 Z M31.0 52.2 L16.6 42.0 L34.0 45.0 Z M35.5 42.7 L19.7 19.7 L42.7 35.5 Z M45.0 34.0 L42.0 16.6 L52.2 31.0 Z" fill="var(--ray)" stroke="var(--borde)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="60" cy="60" r="29" fill="var(--ray)" stroke="var(--borde)" stroke-width="2.5"/>
+<path class="code" d="M49 50 L40 60 L49 70 M64 47 L56 73 M71 50 L80 60 L71 70" fill="none" stroke="var(--code)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<p class="wordmark">Argentina<span>.dev</span></p>
+</div>
+</header>
+
+<section id="que-hacemos">
+<div class="head reveal"><p class="num">01</p><h2>Qué hacemos</h2><p>Lo que cada comunidad .dev ya hace en su provincia, ahora con alcance nacional.</p></div>
+<div class="grid">
+<article class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#AAEEDB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M15 14.2c2.4-.3 4.6 1.2 5.3 4.3"/></svg><h3>Meetups</h3><p>Charlas y encuentros en cada provincia, con transmisión para quien no pueda ir.</p></article>
+<article class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C451" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Hackatones</h3><p>Fines de semana para construir en equipo, con problemas reales de nuestras regiones.</p></article>
+<article class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#DDAAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/></svg><h3>Mentorías</h3><p>Devs con experiencia acompañan a quienes recién empiezan, sin importar dónde vivan.</p></article>
+<article class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#EEAABD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><h3>Código abierto</h3><p>Proyectos open source mantenidos por la comunidad, abiertos a cualquier contribución.</p></article>
+</div>
+</section>
+
+<section id="nodos">
+<div class="head reveal"><p class="num">02</p><h2>Comunidades .dev</h2><p>Doce comunidades .dev y ocho aliadas ya forman la red, junto a redes hermanas de la región. Cada una mantiene su nombre, su marca y su agenda.</p></div>
+<div class="coms">
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/salta.webp" alt="Logo de SaltaDev" width="48" height="48" loading="lazy"><p class="prov">Salta</p></div><h3>SaltaDev</h3><p>Más de 1.000 miembros. Organizó PunaTech 2026, ideathon y hackatón en Salta.</p><a class="clink" href="https://salta.dev" target="_blank" rel="noopener">salta.dev ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/jujuy.webp" alt="Logo de JujuyDev" width="48" height="48" loading="lazy"><p class="prov">Jujuy</p></div><h3>JujuyDev</h3><p>Más de 600 devs. Hackatón de Cursor a bordo del Tren Solar.</p><a class="clink" href="https://jujuy.dev.ar" target="_blank" rel="noopener">jujuy.dev.ar ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/pcn.webp" alt="Logo de programaConNosotros" width="48" height="48" loading="lazy"><p class="prov">Tucumán</p></div><h3>programaConNosotros</h3><p>Más de 500 miembros, 50 charlas y 20 eventos desde 2020.</p><a class="clink" href="https://programaconnosotros.com" target="_blank" rel="noopener">programaconnosotros.com ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/formosa.webp" alt="Logo de Formosa.dev" width="48" height="48" loading="lazy"><p class="prov">Formosa</p></div><h3>Formosa.dev</h3><p>Meetups, mentorías y proyectos open source en Formosa capital.</p><a class="clink" href="https://formosa.dev.ar" target="_blank" rel="noopener">formosa.dev.ar ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/corrientes.webp" alt="Logo de Corrientes Dev" width="48" height="48" loading="lazy"><p class="prov">Corrientes</p></div><h3>Corrientes Dev</h3><p>Meetups gratuitos y NEA TECH, con sede en el Parque Tecnológico.</p><a class="clink" href="https://corrientes.dev.ar" target="_blank" rel="noopener">corrientes.dev.ar ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/misiones.webp" alt="Logo de Misiones Dev" width="48" height="48" loading="lazy"><p class="prov">Misiones</p></div><h3>Misiones Dev</h3><p>Comunidad tecnológica de Misiones.</p><a class="clink" href="https://misiones.dev.ar" target="_blank" rel="noopener">misiones.dev.ar ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/iguazu.webp" alt="Logo de IguazúDev" width="48" height="48" loading="lazy"><p class="prov">Misiones</p></div><h3>IguazúDev</h3><p>Código, comunidad y oportunidades desde Puerto Iguazú.</p><a class="clink" href="https://iguazu.dev" target="_blank" rel="noopener">iguazu.dev ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/chaco.webp" alt="Logo de ChacoDev" width="48" height="48" loading="lazy"><p class="prov">Chaco</p></div><h3>ChacoDev</h3><p>Comunidad dev de Chaco.</p><a class="clink" href="https://www.instagram.com/chaco.dev/" target="_blank" rel="noopener">@chaco.dev ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/mardelplata.webp" alt="Logo de Mar del Plata Dev" width="48" height="48" loading="lazy"><p class="prov">Buenos Aires</p></div><h3>Mar del Plata Dev</h3><p>El club tech de la costa atlántica: cerca de 700 personas.</p><a class="clink" href="https://mardelplata.dev.ar" target="_blank" rel="noopener">mardelplata.dev.ar ↗</a></article>
+<article class="com reveal"><div class="top"><img class="logo" src="/logos/cuyo.webp" alt="Logo de CuyoConnect" width="48" height="48" loading="lazy"><p class="prov">Cuyo</p></div><h3>CuyoConnect</h3><p>Eventos, hackatones y meetups en Mendoza para toda la región de Cuyo.</p><a class="clink" href="https://cuyoconnect.com" target="_blank" rel="noopener">cuyoconnect.com ↗</a></article>
+<article class="com reveal"><div class="top"><span class="logo ph" aria-hidden="true">C</span><p class="prov">Córdoba</p></div><h3>CórdobaDev</h3><p>Comunidad dev de Córdoba.</p><span class="clink muted">Sitio próximamente</span></article>
+<article class="com reveal"><div class="top"><span class="logo ph" aria-hidden="true">N</span><p class="prov">Neuquén</p></div><h3>NeuquénDev</h3><p>Comunidad dev de Neuquén y la Patagonia norte.</p><span class="clink muted">Sitio próximamente</span></article>
+</div>
+<h3 class="sub reveal">Comunidades aliadas</h3>
+<p class="subp reveal">Comunidades tech de otras provincias que suman a la red, aunque no lleven el nombre .dev.</p>
+<div class="coms">
+<article class="com ali reveal"><p class="prov">Misiones</p><h3>Misiones IT</h3><p>Comunidad de Posadas nacida en 2020, colaborativa y voluntaria.</p></article>
+<article class="com ali reveal"><p class="prov">Santa Fe</p><h3>Dev Ros</h3><p>Devs de Rosario: todas las tecnologías en un mismo lugar.</p><a class="clink" href="https://www.meetup.com/es-ES/DevRos/" target="_blank" rel="noopener">meetup.com/DevRos ↗</a></article>
+<article class="com ali reveal"><p class="prov">Córdoba</p><h3>CoDeAr</h3><p>Comunidad de Desarrolladores de Argentina, con sede en Córdoba desde 2019.</p><a class="clink" href="https://codear.org" target="_blank" rel="noopener">codear.org ↗</a></article>
+<article class="com ali reveal"><p class="prov">Córdoba</p><h3>AI Tinkerers Córdoba</h3><p>Meetups prácticos de IA con demos en vivo.</p><a class="clink" href="https://cordoba.aitinkerers.org" target="_blank" rel="noopener">cordoba.aitinkerers.org ↗</a></article>
+<article class="com ali reveal"><p class="prov">Mendoza</p><h3>devs &amp; dev-ops Mendoza</h3><p>Meetups periódicas de front-end, back-end y operaciones.</p><a class="clink" href="https://www.meetup.com/es/dev-dev-ops-Mendoza/" target="_blank" rel="noopener">meetup.com ↗</a></article>
+<article class="com ali reveal"><p class="prov">Chaco · Corrientes</p><h3>NEA.NET</h3><p>Comunidad .NET del nordeste; organiza la .NET Conf regional.</p></article>
+<article class="com ali reveal"><p class="prov">Neuquén</p><h3>Gamedev Neuquén</h3><p>Más de 200 personas que hacen videojuegos; organiza DevPlay Neuquén.</p></article>
+<article class="com ali reveal"><p class="prov">La Rioja</p><h3>Build La Rioja</h3><p>Jornadas para construir soluciones con problemas reales de La Rioja.</p><a class="clink" href="https://nerdearla.com/en/blog/build-la-rioja-2026/" target="_blank" rel="noopener">nerdearla.com ↗</a></article>
+</div>
+<h3 class="sub reveal">Redes hermanas en la región</h3>
+<p class="subp reveal">Redes y comunidades de otros países. Juntos armamos una red latinoamericana.</p>
+<div class="coms">
+<article class="com reg reveal"><div class="top"><span class="logo ph" aria-hidden="true">B</span><p class="prov">Bolivia</p></div><h3>Bolivia.dev</h3><p>Red nacional de comunidades dev de Bolivia.</p></article>
+<article class="com reg reveal"><div class="top"><span class="logo ph" aria-hidden="true">B</span><p class="prov">Brasil</p></div><h3>Brasil.dev</h3><p>Red nacional de comunidades dev de Brasil.</p></article>
+<article class="com reg reveal"><div class="top"><span class="logo ph" aria-hidden="true">C</span><p class="prov">Chile</p></div><h3>Chile.dev</h3><p>Red nacional de comunidades dev de Chile.</p></article>
+<article class="com reg reveal"><div class="top"><span class="logo ph" aria-hidden="true">P</span><p class="prov">Paraguay</p></div><h3>Paraguay.dev</h3><p>Red nacional de comunidades dev de Paraguay.</p></article>
+<article class="com reg reveal"><div class="top"><img class="logo" src="/logos/boyaca.webp" alt="Logo de Boyacá Dev" width="48" height="48" loading="lazy"><p class="prov">Colombia</p></div><h3>Boyacá Dev</h3><p>Comunidad de Boyacá; organiza BoyaConf en Tunja.</p><a class="clink" href="https://boyaca-dev.org" target="_blank" rel="noopener">boyaca-dev.org ↗</a></article>
+</div>
+<h3 class="sub reveal">Provincias que esperan su .dev</h3>
+<ul class="nodos reveal">
+<li class="nodo"><span class="dot"></span>CABA</li>
+<li class="nodo"><span class="dot"></span>Catamarca</li>
+<li class="nodo"><span class="dot"></span>Chubut</li>
+<li class="nodo"><span class="dot"></span>Entre Ríos</li>
+<li class="nodo"><span class="dot"></span>La Pampa</li>
+<li class="nodo"><span class="dot"></span>Río Negro</li>
+<li class="nodo"><span class="dot"></span>San Juan</li>
+<li class="nodo"><span class="dot"></span>San Luis</li>
+<li class="nodo"><span class="dot"></span>Santa Cruz</li>
+<li class="nodo"><span class="dot"></span>Santiago del Estero</li>
+<li class="nodo"><span class="dot"></span>Tierra del Fuego</li>
+</ul>
+</section>
+
+<section id="eventos">
+<div class="head reveal"><p class="num">03</p><h2>Eventos de la red</h2><p>Lo que viene y lo que ya pasó en las comunidades.</p></div>
+<ul class="evs">
+<li class="ev reveal prox"><p class="fecha">19 dic 2026</p><div><p class="evcom">Mar del Plata Dev · Mar del Plata</p><h3>Happy Hour de fin de año</h3></div><a class="clink" href="https://luma.com/dcnmv5a2" target="_blank" rel="noopener">Inscribite ↗</a></li>
+<li class="ev reveal"><p class="fecha">27 nov 2026</p><div><p class="evcom">Corrientes Dev · Corrientes</p><h3>Cursor Meetup</h3></div><a class="clink" href="https://corrientes.dev.ar" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">22 nov 2026</p><div><p class="evcom">JujuyDev · Jujuy</p><h3>Hackatón de Cursor a bordo del Tren Solar</h3></div><a class="clink" href="https://jujuy.dev.ar" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">30 oct 2026</p><div><p class="evcom">Formosa.dev · Formosa</p><h3>Meta Meetup: agentes de IA y APIs</h3></div><a class="clink" href="https://formosa.dev.ar" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">15–17 oct 2026</p><div><p class="evcom">Corrientes Dev · Corrientes</p><h3>NEA TECH: charlas, talleres y ronda de negocios</h3></div><a class="clink" href="https://corrientes.dev.ar" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">3 oct 2026</p><div><p class="evcom">Formosa.dev · Formosa</p><h3>Hackatón Superteam: Road to Colosseum</h3></div><a class="clink" href="https://formosa.dev.ar" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">16 sep 2026</p><div><p class="evcom">Corrientes Dev · Corrientes</p><h3>Grok Bot Meetup · 127 personas</h3></div><a class="clink" href="https://corrientes.dev.ar" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">3 sep 2026</p><div><p class="evcom">JujuyDev · Jujuy</p><h3>Primer meetup · 51 personas en Fundación CIDEJ</h3></div><a class="clink" href="https://jujuy.dev.ar" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">28–29 may 2026</p><div><p class="evcom">SaltaDev · Salta</p><h3>PunaTech 2026: ideathon y hackatón</h3></div><a class="clink" href="https://luma.com/axubi8h9" target="_blank" rel="noopener">Ver ↗</a></li>
+<li class="ev reveal"><p class="fecha">15–17 may 2026</p><div><p class="evcom">SaltaDev · Salta</p><h3>Hackatón institucional de Avalanche LATAM</h3></div><a class="clink" href="https://luma.com/to00mljr" target="_blank" rel="noopener">Ver ↗</a></li>
+</ul>
+</section>
+
+<section id="valores">
+<div class="head reveal"><p class="num">04</p><h2>Cómo somos</h2></div>
+<div class="valores">
+<div class="valor reveal" style="--c:var(--celeste)"><h3>Federal</h3><p>Ninguna provincia es centro. Cada comunidad decide su agenda y comparte lo que aprende con las demás.</p></div>
+<div class="valor reveal" style="--c:var(--sol)"><h3>Abierta</h3><p>Gratis y para todo nivel. Si te interesa la tecnología, ya sos parte.</p></div>
+<div class="valor reveal" style="--c:var(--menta)"><h3>Hecha por devs</h3><p>Organizada por voluntarios que programan, para gente que programa.</p></div>
+</div>
+</section>
+
+<div id="sumate" class="cta reveal">
+<svg class="bg sol" viewBox="0 0 120 120" aria-hidden="true"><use href="#sol"/></svg>
+<div class="t">
+<h2>¿Tu provincia tiene una comunidad .dev?</h2>
+<p>Sumala a Argentina.dev: mantiene su nombre y su gente, y gana el kit de marca, la difusión y el apoyo de toda la red. Si todavía no existe, te ayudamos a crearla.</p>
+<div class="ctas"><a class="btn pri" href="#sumar">Quiero sumarme</a><a class="btn sec" href="#nodos">Ver comunidades</a></div>
+</div>
+</div>
+
+<section id="sumar">
+<div class="head reveal"><p class="num">05</p><h2>Sumá tu comunidad</h2><p>Completá el formulario y te escribimos para sumarla a la red. Tarda dos minutos.</p></div>
+<form id="form-sumar" class="form reveal" novalidate>
+<fieldset class="tipo">
+<legend>¿Qué querés hacer?</legend>
+<label class="op"><input type="radio" name="tipo" value="dev" checked><span><b>Sumar una comunidad .dev</b>Ya existe y lleva el nombre de su provincia o ciudad.</span></label>
+<label class="op"><input type="radio" name="tipo" value="aliada"><span><b>Sumar una comunidad aliada</b>Es una comunidad tech con otro nombre.</span></label>
+<label class="op"><input type="radio" name="tipo" value="crear"><span><b>Crear la .dev de mi provincia</b>Todavía no existe y quiero armarla.</span></label>
+</fieldset>
+<div class="campos">
+<div class="campo" data-campo="comunidad"><label for="f-comunidad">Nombre de la comunidad</label><input id="f-comunidad" name="comunidad" maxlength="80" placeholder="Ej: TucumánDev"><small class="err">Escribí el nombre de la comunidad.</small></div>
+<div class="campo" data-campo="provincia"><label for="f-provincia">Provincia *</label><select id="f-provincia" name="provincia" required><option value="">Elegí una provincia</option><option>Buenos Aires</option><option>CABA</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select><small class="err">Elegí una provincia.</small></div>
+<div class="campo"><label for="f-ciudad">Ciudad</label><input id="f-ciudad" name="ciudad" maxlength="80" placeholder="Ej: San Miguel de Tucumán"></div>
+<div class="campo" data-campo="miembros"><label for="f-miembros">Cantidad aproximada de miembros</label><select id="f-miembros" name="miembros"><option value="">Prefiero no decir</option><option>Menos de 50</option><option>50 a 200</option><option>200 a 500</option><option>500 a 1.000</option><option>Más de 1.000</option></select></div>
+<div class="campo" data-campo="sitio"><label for="f-sitio">Sitio web</label><input id="f-sitio" name="sitio" type="url" maxlength="200" placeholder="https://"><small class="err">Revisá el link: tiene que empezar con https://</small></div>
+<div class="campo"><label for="f-instagram">Instagram</label><input id="f-instagram" name="instagram" maxlength="80" placeholder="@comunidad"></div>
+<div class="campo full"><label for="f-redes">Otros links (WhatsApp, Discord, LinkedIn, X, Luma)</label><input id="f-redes" name="redes" maxlength="300" placeholder="Pegá los links separados por comas"></div>
+<div class="campo full" data-campo="descripcion"><label for="f-descripcion">Contanos de la comunidad *</label><textarea id="f-descripcion" name="descripcion" rows="4" maxlength="600" required placeholder="Qué hacen, desde cuándo, qué eventos organizaron…"></textarea><small class="err">Escribí al menos una línea.</small></div>
+<div class="campo" data-campo="contacto"><label for="f-contacto">Tu nombre *</label><input id="f-contacto" name="contacto" maxlength="80" required autocomplete="name"><small class="err">Escribí tu nombre.</small></div>
+<div class="campo" data-campo="email"><label for="f-email">Tu email *</label><input id="f-email" name="email" type="email" maxlength="120" required autocomplete="email"><small class="err">Revisá el email.</small></div>
+<div class="campo"><label for="f-telefono">WhatsApp</label><input id="f-telefono" name="telefono" type="tel" maxlength="40" autocomplete="tel" placeholder="+54 9 …"></div>
+<div class="campo hp" aria-hidden="true"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
+</div>
+<label class="check"><input type="checkbox" name="publicar" checked><span>Pueden mostrar el nombre, la provincia y los links de la comunidad en argentina-dev. Mis datos de contacto no se publican.</span></label>
+<div class="enviar"><button class="btn pri" type="submit">Enviar solicitud</button><p id="estado" class="estado" role="status" aria-live="polite"></p></div>
+</form>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<a class="marca" href="#"><svg class="sol" width="28" height="28" aria-hidden="true"><use href="#sol"/></svg>Argentina<span>.dev</span></a>
+<span>Hecho por la comunidad, desde cada provincia.</span>
+</div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+const form=document.getElementById('form-sumar');
+const estado=document.getElementById('estado');
+const comunidadCampo=form.querySelector('[data-campo="comunidad"]');
+const actualizarTipo=()=>{const t=form.tipo.value;comunidadCampo.querySelector('label').textContent=t==='crear'?'Nombre que te gustaría usar':'Nombre de la comunidad *'};
+form.querySelectorAll('input[name="tipo"]').forEach(r=>r.addEventListener('change',actualizarTipo));actualizarTipo();
+form.addEventListener('input',e=>{const c=e.target.closest('.campo');if(c)c.classList.remove('mal')});
+form.addEventListener('submit',async e=>{
+e.preventDefault();estado.className='estado';estado.textContent='';
+const datos=Object.fromEntries(new FormData(form));datos.publicar=form.publicar.checked;
+const mal=[];
+if(datos.tipo!=='crear'&&(datos.comunidad||'').trim().length<2)mal.push('comunidad');
+if(!datos.provincia)mal.push('provincia');
+if((datos.contacto||'').trim().length<2)mal.push('contacto');
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email||''))mal.push('email');
+if(datos.sitio&&!/^https?:\/\/\S+\.\S+$/i.test(datos.sitio))mal.push('sitio');
+if((datos.descripcion||'').trim().length<10)mal.push('descripcion');
+form.querySelectorAll('.campo').forEach(c=>c.classList.toggle('mal',mal.includes(c.dataset.campo)));
+if(mal.length){estado.className='estado error';estado.textContent='Revisá los campos marcados.';form.querySelector('.campo.mal input,.campo.mal select,.campo.mal textarea')?.focus();return}
+const btn=form.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
+try{
+const r=await fetch('/api/sumar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});
+const j=await r.json().catch(()=>({}));
+if(r.ok&&j.ok){form.reset();actualizarTipo();estado.className='estado ok';estado.textContent='¡Listo! Recibimos la solicitud y te vamos a escribir.'}
+else if(j.errores){form.querySelectorAll('.campo').forEach(c=>c.classList.toggle('mal',j.errores.includes(c.dataset.campo)));estado.className='estado error';estado.textContent='Revisá los campos marcados.'}
+else throw new Error();
+}catch{estado.className='estado error';estado.textContent='No pudimos enviar la solicitud. Probá de nuevo en un rato.'}
+finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
+});
+</script>
+</body>
+</html>
