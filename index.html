@@ -330,6 +330,15 @@ html.con-globo .mapa-plano{display:none}
 .lienzo{height:72vh;min-height:420px}
 .panel{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:64%}
 .g-ayuda{display:none}}
+
+/* Portada con el logo nuevo: sol arriba, Argentina.dev abajo */
+.wm{flex-direction:column;gap:.12em}
+.wm .sol-slot{width:min(34vh,300px);height:min(34vh,300px);margin:0}
+.wm-txt{font-size:clamp(46px,8.4vw,116px);font-weight:700;letter-spacing:-.015em;line-height:1}
+.wm-txt b{font-weight:600;color:#FFE296}
+.marca .nm span{color:var(--sol);font-weight:600}
+.hero-in{gap:18px;padding-top:96px}
+@media (max-width:640px){.wm .sol-slot{width:min(30vh,240px);height:min(30vh,240px)}}
 </style>
 </head>
 <body>
@@ -356,7 +365,7 @@ html.con-globo .mapa-plano{display:none}
 <header class="hero3d" id="inicio">
 <div class="hero-in">
 <p class="kicker3d">Argentina &nbsp;·&nbsp; Developers</p>
-<h1 class="wm"><span>Argentina</span><span class="sol-slot" id="sol-slot"><img src="/brand/sol.webp" alt="" width="512" height="512"></span><span>Dev</span></h1>
+<h1 class="wm"><span class="sol-slot" id="sol-slot"><img src="/brand/sol.webp" alt="" width="512" height="512"></span><span class="wm-txt">Argentina<b>.dev</b></span></h1>
 <p class="lema">Una sola comunidad, todas las provincias.</p>
 <div class="ctas"><a class="btn pri" href="#sumar">Sumá tu comunidad</a><a class="btn sec" href="#comunidades">Ver comunidades</a></div>
 </div>
