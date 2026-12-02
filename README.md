@@ -13,6 +13,8 @@ La red que une a las comunidades .dev de todas las provincias argentinas.
 | `previews/` | Vista previa del sitio de cada comunidad, en JPG de 800×420 |
 | `media/` | Video del hero (`argentina-dev.mp4`, 720×1280) y su imagen de portada |
 | `og.jpg` | Imagen que se muestra al compartir el link (1200×630) |
+| `robots.txt`, `sitemap.xml` | Para buscadores. Si cambia el dominio, actualizalo acá y en las etiquetas `canonical` y `og:` de `index.html` |
+| `apple-touch-icon.png` | Ícono al guardar el sitio en la pantalla de inicio |
 | `api/sumar.js` | Función serverless del formulario "Sumá tu comunidad" |
 | `logo.svg`, `favicon.svg` | Sol de Argentina.dev |
 
