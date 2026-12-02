@@ -139,6 +139,9 @@ h2{font-size:clamp(32px,4.8vw,50px);font-weight:800;letter-spacing:-.015em;line-
 .lk svg{width:15px;height:15px}
 
 /* Aliadas y redes hermanas: filas compactas */
+.coms+.filas{margin-top:24px}
+.coms.una{margin-top:20px;grid-template-columns:minmax(0,380px)}
+.shot .vacio.auto{font-size:13px}
 .filas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:0 40px;border-top:1px solid var(--linea)}
 .fila{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid var(--linea)}
 .fila .prov{flex:0 0 108px}
@@ -432,12 +435,24 @@ footer a:hover{color:var(--celeste)}
 
 <h3 class="sub">Comunidades aliadas</h3>
 <p class="subp">Ocho comunidades tech que suman a la red con su propio nombre.</p>
+<div class="coms">
+<article class="com">
+<a class="shot" href="https://cordoba.aitinkerers.org" target="_blank" rel="noopener" aria-label="Abrir AI Tinkerers Córdoba"><span class="barra"><i></i><i></i><i></i>cordoba.aitinkerers.org</span><img data-auto src="/api/preview?c=aitinkerers" alt="Vista previa de AI Tinkerers Córdoba" width="800" height="420" loading="lazy"></a>
+<div class="cuerpo"><div class="top"><span class="logo ph" aria-hidden="true">A</span><div><p class="prov">Córdoba</p><h3>AI Tinkerers Córdoba</h3></div></div>
+<p class="desc">Meetups prácticos de IA con demos en vivo.</p>
+<div class="acc"><a class="lk pri" href="https://cordoba.aitinkerers.org" target="_blank" rel="noopener">Ver sitio ↗</a></div></div>
+</article>
+<article class="com">
+<a class="shot" href="https://nerdearla.com/en/blog/build-la-rioja-2026/" target="_blank" rel="noopener" aria-label="Abrir Build La Rioja"><span class="barra"><i></i><i></i><i></i>nerdearla.com</span><img data-auto src="/api/preview?c=larioja" alt="Vista previa de Build La Rioja" width="800" height="420" loading="lazy"></a>
+<div class="cuerpo"><div class="top"><span class="logo ph" aria-hidden="true">B</span><div><p class="prov">La Rioja</p><h3>Build La Rioja</h3></div></div>
+<p class="desc">Jornadas para construir soluciones a problemas reales de La Rioja.</p>
+<div class="acc"><a class="lk pri" href="https://nerdearla.com/en/blog/build-la-rioja-2026/" target="_blank" rel="noopener">Leer la nota ↗</a></div></div>
+</article>
+</div>
 <ul class="filas">
 <li class="fila"><p class="prov">Santa Fe</p><div><h4>Dev Ros</h4><p>Devs de Rosario: todas las tecnologías en un mismo lugar.</p></div><a href="https://www.meetup.com/es-ES/DevRos/" target="_blank" rel="noopener" aria-label="Dev Ros en Meetup">Meetup ↗</a></li>
 <li class="fila"><p class="prov">Córdoba</p><div><h4>CoDeAr</h4><p>Comunidad de Desarrolladores de Argentina, con sede en Córdoba desde 2019.</p></div><a href="https://codear.org" target="_blank" rel="noopener" aria-label="Sitio de CoDeAr">Sitio ↗</a></li>
-<li class="fila"><p class="prov">Córdoba</p><div><h4>AI Tinkerers Córdoba</h4><p>Meetups prácticos de IA con demos en vivo.</p></div><a href="https://cordoba.aitinkerers.org" target="_blank" rel="noopener" aria-label="Sitio de AI Tinkerers Córdoba">Sitio ↗</a></li>
 <li class="fila"><p class="prov">Mendoza</p><div><h4>devs &amp; dev-ops Mendoza</h4><p>Meetups periódicas de front-end, back-end y operaciones.</p></div><a href="https://www.meetup.com/es/dev-dev-ops-Mendoza/" target="_blank" rel="noopener" aria-label="devs &amp; dev-ops Mendoza en Meetup">Meetup ↗</a></li>
-<li class="fila"><p class="prov">La Rioja</p><div><h4>Build La Rioja</h4><p>Jornadas para construir soluciones a problemas reales de La Rioja.</p></div><a href="https://nerdearla.com/en/blog/build-la-rioja-2026/" target="_blank" rel="noopener" aria-label="Nota sobre Build La Rioja">Nota ↗</a></li>
 <li class="fila"><p class="prov">Misiones</p><div><h4>Misiones IT</h4><p>Comunidad de Posadas nacida en 2020, colaborativa y voluntaria.</p></div></li>
 <li class="fila"><p class="prov">Chaco · Corrientes</p><div><h4>NEA.NET</h4><p>Comunidad .NET del nordeste. Organiza la .NET Conf regional.</p></div></li>
 <li class="fila"><p class="prov">Neuquén</p><div><h4>Gamedev Neuquén</h4><p>Más de 200 personas que hacen videojuegos. Organiza DevPlay Neuquén.</p></div></li>
@@ -450,8 +465,15 @@ footer a:hover{color:var(--celeste)}
 <li><span class="logo ph" aria-hidden="true">B</span>Brasil.dev <small>Brasil</small></li>
 <li><span class="logo ph" aria-hidden="true">C</span>Chile.dev <small>Chile</small></li>
 <li><span class="logo ph" aria-hidden="true">P</span>Paraguay.dev <small>Paraguay</small></li>
-<li><img class="logo" src="logos/boyaca.webp" alt="" width="32" height="32" loading="lazy">Boyacá Dev <small>Colombia</small> <a href="https://boyaca-dev.org" target="_blank" rel="noopener" aria-label="Sitio de Boyacá Dev">↗</a></li>
 </ul>
+<div class="coms una">
+<article class="com">
+<a class="shot" href="https://boyaca-dev.org" target="_blank" rel="noopener" aria-label="Abrir el sitio de Boyacá Dev"><span class="barra"><i></i><i></i><i></i>boyaca-dev.org</span><img data-auto src="/api/preview?c=boyaca" alt="Vista previa del sitio de Boyacá Dev" width="800" height="420" loading="lazy"></a>
+<div class="cuerpo"><div class="top"><img class="logo" src="logos/boyaca.webp" alt="" width="48" height="48" loading="lazy"><div><p class="prov">Colombia</p><h3>Boyacá Dev</h3></div></div>
+<p class="desc">Comunidad de Boyacá. Organiza BoyaConf en Tunja.</p>
+<div class="acc"><a class="lk pri" href="https://boyaca-dev.org" target="_blank" rel="noopener">Ver sitio ↗</a></div></div>
+</article>
+</div>
 
 <div class="faltan">
 <h3>11 provincias todavía esperan su .dev</h3>
@@ -562,6 +584,10 @@ footer a:hover{color:var(--celeste)}
 const video=document.getElementById('video'),sonido=document.getElementById('sonido');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){video.removeAttribute('autoplay');video.pause();video.controls=true;sonido.hidden=true}
 sonido.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted)video.play().catch(()=>{});sonido.setAttribute('aria-pressed',String(!video.muted));sonido.querySelector('span').textContent=video.muted?'Activar sonido':'Silenciar'});
+
+// Vistas previas automáticas: si el sitio de la comunidad no entrega imagen, queda un cartel en su lugar.
+const sinPreview=img=>{const v=document.createElement('span');v.className='vacio auto';v.innerHTML='<svg class="sol" aria-hidden="true"><use href="#sol"/></svg>Abrí el sitio para verlo';img.replaceWith(v)};
+document.querySelectorAll('img[data-auto]').forEach(img=>{if(img.complete&&img.naturalWidth===0)sinPreview(img);else img.addEventListener('error',()=>sinPreview(img),{once:true})});
 
 // Evento destacado: cuando pasa la fecha deja de anunciarse como próximo.
 document.querySelectorAll('.prox[data-fin]').forEach(e=>{if(new Date(e.dataset.fin+'T23:59:59-03:00')<new Date()){e.style.borderColor='var(--linea)';e.querySelector('[data-estado]').textContent='Ya pasó';e.querySelector('[data-cta]').textContent='Ver ↗'}});
