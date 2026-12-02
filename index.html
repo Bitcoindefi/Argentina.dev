@@ -248,8 +248,12 @@ footer small{grid-column:1/-1;color:var(--tenue);font-size:15px}
 }
 .hero3d{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;text-align:center;
 background:url(/brand/nube4.webp) left top/min(70vw,1000px) auto no-repeat,url(/brand/nube1.webp) left bottom/min(42vw,600px) auto no-repeat,url(/brand/nube2.webp) right bottom/min(24vw,310px) auto no-repeat,linear-gradient(#2C9FD8,#7DC2EC 70%,#9CCFF0)}
-.hero3d.gl{background:#2C9FD8}
-#cielo{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cielo{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.hero3d.gl{background:transparent}
+.hero3d.gl::after{display:none}
+html.gl nav{background:rgba(12,18,32,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08)}
+html.gl footer{background:rgba(8,12,24,.45);border-top-color:rgba(255,255,255,.08)}
 .hero3d::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(rgba(12,18,32,0),var(--noche));pointer-events:none}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;padding:120px 24px 150px;max-width:1100px}
 .kicker3d{font-family:"Montserrat",sans-serif;font-weight:600;font-size:clamp(12px,1.4vw,16px);letter-spacing:.55em;text-transform:uppercase;padding-left:.55em;text-shadow:0 1px 12px rgba(12,40,80,.35)}
@@ -272,6 +276,7 @@ background:url(/brand/nube4.webp) left top/min(70vw,1000px) auto no-repeat,url(/
 </style>
 </head>
 <body>
+<canvas id="cielo" aria-hidden="true"></canvas>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="sol" viewBox="0 0 120 120">
@@ -292,7 +297,6 @@ background:url(/brand/nube4.webp) left top/min(70vw,1000px) auto no-repeat,url(/
 
 <main id="contenido">
 <header class="hero3d" id="inicio">
-<canvas id="cielo" aria-hidden="true"></canvas>
 <div class="hero-in">
 <p class="kicker3d">Argentina &nbsp;·&nbsp; Developers</p>
 <h1 class="wm"><span>Argentina</span><span class="sol-slot" id="sol-slot"><img src="/brand/sol.webp" alt="" width="247" height="247"></span><span>Dev</span></h1>
@@ -522,9 +526,11 @@ background:url(/brand/nube4.webp) left top/min(70vw,1000px) auto no-repeat,url(/
 import * as THREE from 'three';
 const hero=document.getElementById('inicio'),canvas=document.getElementById('cielo'),slot=document.getElementById('sol-slot');
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ult=performance.now(),t=0,activo=true,noche=0;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'})}catch(e){canvas.remove()}
 if(renderer){
+const blanco=new THREE.Color(1,1,1),tinte=new THREE.Color(.42,.5,.68);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
@@ -536,13 +542,16 @@ const tex=(u,srgb=true,cb)=>{const t=loader.load(u,cb);t.colorSpace=srgb?THREE.S
 const vs='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 
 // Cielo: degradé con resplandor que sigue al sol
-const skyU={uT:{value:0},uSun:{value:new THREE.Vector2(.5,.5)},uAsp:{value:1}};
+const skyU={uT:{value:0},uSun:{value:new THREE.Vector2(.5,.5)},uAsp:{value:1},uN:{value:0}};
 const sky=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({uniforms:skyU,vertexShader:vs,depthWrite:false,fragmentShader:`
-uniform float uT;uniform vec2 uSun;uniform float uAsp;varying vec2 vUv;
-void main(){vec3 top=vec3(.12,.58,.84),mid=vec3(.38,.71,.91),bot=vec3(.64,.83,.95);
+uniform float uT,uN;uniform vec2 uSun;uniform float uAsp;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec3 top=mix(vec3(.12,.58,.84),vec3(.03,.05,.11),uN),mid=mix(vec3(.38,.71,.91),vec3(.05,.08,.17),uN),bot=mix(vec3(.64,.83,.95),vec3(.09,.14,.27),uN);
 float y=vUv.y;vec3 c=mix(bot,mid,smoothstep(0.,.55,y));c=mix(c,top,smoothstep(.55,1.,y));
 vec2 d=(vUv-uSun)*vec2(uAsp,1.);float g=exp(-dot(d,d)*5.)*(.13+.03*sin(uT*.8));
-c+=vec3(1.,.84,.5)*g;gl_FragColor=vec4(c,1.);}`}));
+c+=vec3(1.,.84,.5)*g*(1.-uN);
+vec2 q=vUv*vec2(uAsp,1.)*160.;vec2 cl=floor(q);float r=h(cl);if(r>.985){vec2 f=fract(q)-.5;float st=smoothstep(.12,0.,length(f))*(.6+.4*sin(uT*2.+r*60.));c+=vec3(.9,.93,1.)*st*smoothstep(.35,1.,uN);}
+gl_FragColor=vec4(c,1.);}`}));
 sky.position.z=-60;sky.renderOrder=-10;scene.add(sky);
 
 // Nubes en capas de profundidad
@@ -581,9 +590,9 @@ const mira=new THREE.Vector2(),suave=new THREE.Vector2();
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mira.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true});
 
 let W=1,H=1;
-function medir(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+function medir(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
 sky.scale.set(visW(-60)*1.3,visH(-60)*1.3,1);skyU.uAsp.value=cam.aspect;if(quieto)pintar(0)}
-new ResizeObserver(medir).observe(hero);medir();
+addEventListener('resize',medir);medir();document.documentElement.classList.add('gl');
 
 const v3=new THREE.Vector3(),dir=new THREE.Vector3();
 function ubicarSol(t){const r=canvas.getBoundingClientRect(),s=slot.getBoundingClientRect();
@@ -593,21 +602,21 @@ const size=s.height/r.height*visH(0);
 sol.position.copy(cam.position).addScaledVector(dir,k);sol.position.y+=Math.sin(t*.9)*size*.015;
 capasSol.forEach(m=>{m.scale.set(size,size,1);m.position.z=-m.userData.i*size*.012});
 sol.rotation.y=suave.x*.45+Math.sin(t*.45)*.08;sol.rotation.x=-suave.y*.35+Math.cos(t*.37)*.05;
-halo.position.set(sol.position.x,sol.position.y,-1.5);const hs=size*(2.6+.12*Math.sin(t*1.1));halo.scale.set(hs,hs,1);halo.material.opacity=.3+.06*Math.sin(t*1.1);
+halo.position.set(sol.position.x,sol.position.y,-1.5);const hs=size*(2.6+.12*Math.sin(t*1.1));halo.scale.set(hs,hs,1);halo.material.opacity=(.3+.06*Math.sin(t*1.1))*(1-noche);
 skyU.uSun.value.set((nx+1)/2,(ny+1)/2)}
 
-let ult=performance.now(),t=0,activo=true;
 function pintar(dt){
 suave.lerp(mira,Math.min(1,dt*2.5));
+const obj=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.75)));noche+=(obj-noche)*(dt?Math.min(1,dt*4):1);skyU.uN.value=noche;
 cam.position.x=suave.x*1.1;cam.position.y=suave.y*.7;
 nubes.forEach(c=>{const w=visW(c.z),h=visH(c.z),cw=w*c.f;c.u+=c.vel*dt/(c.f+.5);
 const span=w+cw;let x=((c.u%1)+1)%1*span-span/2;c.m.position.x=x;c.m.position.y=c.v*h+Math.sin(t*.12+c.ph)*h*.01;
-c.m.scale.set(cw,cw/c.a,1)});
+c.m.scale.set(cw,cw/c.a,1);c.m.material.color.copy(blanco).lerp(tinte,noche);c.m.material.opacity=(c.z>0?.75:.92)*(1-.4*noche)});
 capasSol.forEach(m=>{m.material.uniforms.uT.value=t;m.material.uniforms.uSw.value=Math.sin(t*.5)*.1});
 skyU.uT.value=t;ubicarSol(t);renderer.render(scene,cam)}
 function bucle(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;t+=dt;if(activo)pintar(dt);requestAnimationFrame(bucle)}
-if(quieto){THREE.DefaultLoadingManager.onLoad=()=>pintar(0);pintar(0)}
-else{new IntersectionObserver(e=>{activo=e[0].isIntersecting}).observe(hero);requestAnimationFrame(bucle)}
+if(quieto){THREE.DefaultLoadingManager.onLoad=()=>pintar(0);pintar(0);addEventListener('scroll',()=>pintar(0),{passive:true})}
+else{requestAnimationFrame(bucle)}
 }
 </script>
 <script>
