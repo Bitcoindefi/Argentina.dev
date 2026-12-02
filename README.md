@@ -60,3 +60,7 @@ Para habilitarlo, agregá en Vercel (Settings → Environment Variables) la vari
 npm install
 npx vercel dev
 ```
+
+## Branding
+
+`brand/` tiene el sol dorado y las nubes del hero. El cielo animado está hecho con three.js (cargado desde jsDelivr) dentro de `index.html`: nubes en capas con parallax, rayos del sol que se mecen y relieve 2.5D que sigue al mouse. Si WebGL no está disponible, se ve una versión estática con el mismo cielo.

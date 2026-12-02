@@ -16,12 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C1220">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/brand/sol.webp" as="image">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="image" href="media/argentina-dev-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nata+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nata+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Argentina.dev","url":"https://argentinadev.vercel.app/","logo":"https://argentinadev.vercel.app/apple-touch-icon.png","description":"La red federal de comunidades de desarrollo de Argentina.","areaServed":"AR","sameAs":["https://www.instagram.com/argentina.devs/"]}
 </script>
@@ -245,6 +246,29 @@ footer small{grid-column:1/-1;color:var(--tenue);font-size:15px}
   .mapa .arista{animation:none;stroke-dashoffset:0}
   .mapa a:hover .m{transform:none}
 }
+.hero3d{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;text-align:center;
+background:url(/brand/nube4.webp) left top/min(70vw,1000px) auto no-repeat,url(/brand/nube1.webp) left bottom/min(42vw,600px) auto no-repeat,url(/brand/nube2.webp) right bottom/min(24vw,310px) auto no-repeat,linear-gradient(#2C9FD8,#7DC2EC 70%,#9CCFF0)}
+.hero3d.gl{background:#2C9FD8}
+#cielo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero3d::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(rgba(12,18,32,0),var(--noche));pointer-events:none}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;padding:120px 24px 150px;max-width:1100px}
+.kicker3d{font-family:"Montserrat",sans-serif;font-weight:600;font-size:clamp(12px,1.4vw,16px);letter-spacing:.55em;text-transform:uppercase;padding-left:.55em;text-shadow:0 1px 12px rgba(12,40,80,.35)}
+.wm{display:flex;align-items:center;justify-content:center;font-size:clamp(44px,9vw,128px);font-weight:700;letter-spacing:-.01em;line-height:1;text-shadow:0 2px 24px rgba(12,40,80,.25)}
+.sol-slot{display:inline-block;width:1.45em;height:1.45em;margin:0 .02em;flex:none}
+.sol-slot img{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 18px rgba(120,70,0,.35))}
+.hero3d.gl .sol-slot img{visibility:hidden}
+.lema{font-family:"Montserrat",sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,32px);text-shadow:0 1px 14px rgba(12,40,80,.35)}
+.lead3d{font-size:clamp(17px,1.7vw,20px);max-width:640px;text-shadow:0 1px 10px rgba(12,40,80,.45)}
+.hero3d .btn.pri{background:var(--noche);color:#fff}
+.hero3d .btn.pri:hover{background:#1A2338}
+.hero3d .btn.sec{border-color:rgba(255,255,255,.9);color:#fff;background:rgba(12,40,80,.28);backdrop-filter:blur(6px)}
+.hero3d .btn.sec:hover{background:rgba(12,40,80,.45)}
+.hero3d::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(rgba(12,40,80,.28),rgba(12,40,80,0));pointer-events:none;z-index:1}
+.sol-img{display:block;flex:none}
+.nm{font-weight:800}
+.titular{font-size:clamp(46px,7.3vw,100px);line-height:.94;font-weight:800;letter-spacing:-.03em}
+.wm,.kicker3d,.lema{font-family:"Montserrat","Nata Sans",system-ui,sans-serif}
+.hero3d .ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding-top:8px}
 </style>
 </head>
 <body>
@@ -260,16 +284,25 @@ footer small{grid-column:1/-1;color:var(--tenue);font-size:15px}
 
 <nav aria-label="Principal">
 <div class="wrap">
-<a class="marca" href="#" aria-label="Argentina.dev, inicio"><svg class="sol" width="34" height="34" aria-hidden="true"><use href="#sol"/></svg>Argentina<span>.dev</span></a>
+<a class="marca" href="#" aria-label="Argentina.dev, inicio"><img class="sol-img" src="/brand/sol-96.webp" alt="" width="34" height="34"><b class="nm">Argentina<span>.dev</span></b></a>
 <div class="links"><a href="#comunidades">Comunidades</a><a href="#eventos">Eventos</a><a href="https://www.instagram.com/argentina.devs/" target="_blank" rel="noopener">Instagram</a></div>
 <a class="btn chica" href="#sumar"><span class="largo">Sumá tu comunidad</span><span class="corto">Sumate</span></a>
 </div>
 </nav>
 
 <main id="contenido">
-<header class="wrap hero">
+<header class="hero3d" id="inicio">
+<canvas id="cielo" aria-hidden="true"></canvas>
+<div class="hero-in">
+<p class="kicker3d">Argentina &nbsp;·&nbsp; Developers</p>
+<h1 class="wm"><span>Argentina</span><span class="sol-slot" id="sol-slot"><img src="/brand/sol.webp" alt="" width="247" height="247"></span><span>Dev</span></h1>
+<p class="lema">Una sola comunidad, todas las provincias.</p>
+<div class="ctas"><a class="btn pri" href="#sumar">Sumá tu comunidad</a><a class="btn sec" href="#comunidades">Ver comunidades</a></div>
+</div>
+</header>
+<section class="wrap hero" id="red" aria-label="La red">
 <div class="txt">
-<h1>Todas las .dev del país, unidas.</h1>
+<h2 class="titular">Todas las .dev del país, unidas.</h2>
 <p class="lead">Argentina.dev es la red federal de comunidades de desarrollo. Cada una conserva su nombre, su gente y su agenda. Juntas comparten eventos, mentorías, hackatones y código abierto.</p>
 <div class="acciones"><a class="btn" href="#sumar">Sumá tu comunidad</a><a class="txt-link" href="#comunidades">Conocé las comunidades</a></div>
 <ul class="leyenda">
@@ -281,7 +314,7 @@ footer small{grid-column:1/-1;color:var(--tenue);font-size:15px}
 <div class="red">
 <svg class="mapa" viewBox="0 0 384 660" role="group" aria-label="Mapa de la red: las 24 provincias, con o sin comunidad"><line class="arista" pathLength="1" style="--i:0" x1="121.7" y1="21.6" x2="140.4" y2="58.8"/><line class="arista" pathLength="1" style="--i:1" x1="140.4" y1="58.8" x2="212.2" y2="52.9"/><line class="arista" pathLength="1" style="--i:2" x1="212.2" y1="52.9" x2="199.7" y2="82.3"/><line class="arista" pathLength="1" style="--i:3" x1="140.4" y1="58.8" x2="127.9" y2="92.1"/><line class="arista" pathLength="1" style="--i:4" x1="199.7" y1="82.3" x2="246.5" y2="129.4"/><line class="arista" pathLength="1" style="--i:5" x1="199.7" y1="82.3" x2="198.1" y2="166.6"/><line class="arista" pathLength="1" style="--i:6" x1="246.5" y1="129.4" x2="296.4" y2="92.1"/><line class="arista" pathLength="1" style="--i:7" x1="127.9" y1="92.1" x2="99.8" y2="147.0"/><line class="arista" pathLength="1" style="--i:8" x1="127.9" y1="92.1" x2="152.9" y2="194.0"/><line class="arista" pathLength="1" style="--i:9" x1="99.8" y1="147.0" x2="152.9" y2="194.0"/><line class="arista" pathLength="1" style="--i:10" x1="99.8" y1="147.0" x2="78.0" y2="243.0"/><line class="arista" pathLength="1" style="--i:11" x1="198.1" y1="166.6" x2="152.9" y2="194.0"/><line class="arista" pathLength="1" style="--i:12" x1="198.1" y1="166.6" x2="212.2" y2="284.2"/><line class="arista" pathLength="1" style="--i:13" x1="152.9" y1="194.0" x2="78.0" y2="243.0"/><line class="arista" pathLength="1" style="--i:14" x1="152.9" y1="194.0" x2="212.2" y2="284.2"/><line class="arista" pathLength="1" style="--i:15" x1="78.0" y1="243.0" x2="54.6" y2="321.4"/><line class="arista" pathLength="1" style="--i:16" x1="212.2" y1="284.2" x2="54.6" y2="321.4"/><a class="nodo dev" href="#c-jujuy" aria-label="Jujuy: JujuyDev"><circle class="toque" cx="121.7" cy="21.6" r="15"/><circle class="h" cx="121.7" cy="21.6" r="10.5"/><circle class="m" cx="121.7" cy="21.6" r="5.5"/><text x="110.7" y="25.6" text-anchor="end">Jujuy</text></a><a class="nodo dev" href="#c-salta" aria-label="Salta: SaltaDev"><circle class="toque" cx="140.4" cy="58.8" r="15"/><circle class="h" cx="140.4" cy="58.8" r="10.5"/><circle class="m" cx="140.4" cy="58.8" r="5.5"/><text x="151.4" y="62.8" text-anchor="start">Salta</text></a><a class="nodo dev" href="#c-formosa" aria-label="Formosa: Formosa.dev"><circle class="toque" cx="212.2" cy="52.9" r="15"/><circle class="h" cx="212.2" cy="52.9" r="10.5"/><circle class="m" cx="212.2" cy="52.9" r="5.5"/><text x="223.2" y="56.9" text-anchor="start">Formosa</text></a><a class="nodo dev" href="#c-chaco" aria-label="Chaco: ChacoDev"><circle class="toque" cx="199.7" cy="82.3" r="15"/><circle class="h" cx="199.7" cy="82.3" r="10.5"/><circle class="m" cx="199.7" cy="82.3" r="5.5"/><text x="210.7" y="86.3" text-anchor="start">Chaco</text></a><a class="nodo dev" href="#c-misiones" aria-label="Misiones: Misiones Dev e IguazúDev"><circle class="toque" cx="296.4" cy="92.1" r="15"/><circle class="h" cx="296.4" cy="92.1" r="10.5"/><circle class="m" cx="296.4" cy="92.1" r="5.5"/><text x="307.4" y="96.1" text-anchor="start">Misiones</text></a><a class="nodo dev" href="#c-corrientes" aria-label="Corrientes: Corrientes Dev"><circle class="toque" cx="246.5" cy="129.4" r="15"/><circle class="h" cx="246.5" cy="129.4" r="10.5"/><circle class="m" cx="246.5" cy="129.4" r="5.5"/><text x="257.5" y="133.4" text-anchor="start">Corrientes</text></a><a class="nodo dev" href="#c-pcn" aria-label="Tucumán: programaConNosotros"><circle class="toque" cx="127.9" cy="92.1" r="15"/><circle class="h" cx="127.9" cy="92.1" r="10.5"/><circle class="m" cx="127.9" cy="92.1" r="5.5"/><text x="138.9" y="96.1" text-anchor="start">Tucumán</text></a><a class="nodo falta" href="#sumar" data-prov="Santiago del Estero" aria-label="Santiago del Estero: todavía sin .dev. Crearla."><circle class="toque" cx="160.7" cy="109.8" r="15"/><circle class="m" cx="160.7" cy="109.8" r="5"/><text x="171.7" y="113.8" text-anchor="start">Santiago del Estero</text></a><a class="nodo falta" href="#sumar" data-prov="Catamarca" aria-label="Catamarca: todavía sin .dev. Crearla."><circle class="toque" cx="103.0" cy="100.0" r="15"/><circle class="m" cx="103.0" cy="100.0" r="5"/><text x="92.0" y="104.0" text-anchor="end">Catamarca</text></a><a class="nodo aliada" href="#aliadas" aria-label="La Rioja: Build La Rioja, comunidad aliada"><circle class="toque" cx="99.8" cy="147.0" r="15"/><circle class="m" cx="99.8" cy="147.0" r="5.5"/><text x="88.8" y="151.0" text-anchor="end">La Rioja</text></a><a class="nodo falta" href="#sumar" data-prov="San Juan" aria-label="San Juan: todavía sin .dev. Crearla."><circle class="toque" cx="73.3" cy="170.5" r="15"/><circle class="m" cx="73.3" cy="170.5" r="5"/><text x="62.3" y="174.5" text-anchor="end">San Juan</text></a><a class="nodo aliada" href="#aliadas" aria-label="Santa Fe: Dev Ros, comunidad aliada"><circle class="toque" cx="198.1" cy="166.6" r="15"/><circle class="m" cx="198.1" cy="166.6" r="5.5"/><text x="209.1" y="170.6" text-anchor="start">Santa Fe</text></a><a class="nodo falta" href="#sumar" data-prov="Entre Ríos" aria-label="Entre Ríos: todavía sin .dev. Crearla."><circle class="toque" cx="224.6" cy="192.1" r="15"/><circle class="m" cx="224.6" cy="192.1" r="5"/><text x="235.6" y="196.1" text-anchor="start">Entre Ríos</text></a><a class="nodo dev" href="#c-cordoba" aria-label="Córdoba: CórdobaDev"><circle class="toque" cx="152.9" cy="194.0" r="15"/><circle class="h" cx="152.9" cy="194.0" r="10.5"/><circle class="m" cx="152.9" cy="194.0" r="5.5"/><text x="163.9" y="198.0" text-anchor="start">Córdoba</text></a><a class="nodo falta" href="#sumar" data-prov="San Luis" aria-label="San Luis: todavía sin .dev. Crearla."><circle class="toque" cx="118.6" cy="227.4" r="15"/><circle class="m" cx="118.6" cy="227.4" r="5"/><text x="129.6" y="231.4" text-anchor="start">San Luis</text></a><a class="nodo dev" href="#c-cuyo" aria-label="Mendoza: CuyoConnect"><circle class="toque" cx="78.0" cy="243.0" r="15"/><circle class="h" cx="78.0" cy="243.0" r="10.5"/><circle class="m" cx="78.0" cy="243.0" r="5.5"/><text x="67.0" y="247.0" text-anchor="end">Mendoza</text></a><a class="nodo falta" href="#sumar" data-prov="CABA" aria-label="CABA: todavía sin .dev. Crearla."><circle class="toque" cx="237.1" cy="243.0" r="15"/><circle class="m" cx="237.1" cy="243.0" r="5"/><text x="248.1" y="247.0" text-anchor="start">CABA</text></a><a class="nodo dev" href="#c-mardelplata" aria-label="Buenos Aires: Mar del Plata Dev"><circle class="toque" cx="212.2" cy="284.2" r="15"/><circle class="h" cx="212.2" cy="284.2" r="10.5"/><circle class="m" cx="212.2" cy="284.2" r="5.5"/><text x="223.2" y="288.2" text-anchor="start">Buenos Aires</text></a><a class="nodo falta" href="#sumar" data-prov="La Pampa" aria-label="La Pampa: todavía sin .dev. Crearla."><circle class="toque" cx="127.9" cy="292.0" r="15"/><circle class="m" cx="127.9" cy="292.0" r="5"/><text x="116.9" y="296.0" text-anchor="end">La Pampa</text></a><a class="nodo dev" href="#c-neuquen" aria-label="Neuquén: NeuquénDev"><circle class="toque" cx="54.6" cy="321.4" r="15"/><circle class="h" cx="54.6" cy="321.4" r="10.5"/><circle class="m" cx="54.6" cy="321.4" r="5.5"/><text x="65.6" y="325.4" text-anchor="start">Neuquén</text></a><a class="nodo falta" href="#sumar" data-prov="Río Negro" aria-label="Río Negro: todavía sin .dev. Crearla."><circle class="toque" cx="99.8" cy="356.7" r="15"/><circle class="m" cx="99.8" cy="356.7" r="5"/><text x="110.8" y="360.7" text-anchor="start">Río Negro</text></a><a class="nodo falta" href="#sumar" data-prov="Chubut" aria-label="Chubut: todavía sin .dev. Crearla."><circle class="toque" cx="79.6" cy="423.4" r="15"/><circle class="m" cx="79.6" cy="423.4" r="5"/><text x="90.6" y="427.4" text-anchor="start">Chubut</text></a><a class="nodo falta" href="#sumar" data-prov="Santa Cruz" aria-label="Santa Cruz: todavía sin .dev. Crearla."><circle class="toque" cx="57.7" cy="521.4" r="15"/><circle class="m" cx="57.7" cy="521.4" r="5"/><text x="68.7" y="525.4" text-anchor="start">Santa Cruz</text></a><a class="nodo falta" href="#sumar" data-prov="Tierra del Fuego" aria-label="Tierra del Fuego: todavía sin .dev. Crearla."><circle class="toque" cx="92.0" cy="629.2" r="15"/><circle class="m" cx="92.0" cy="629.2" r="5"/><text x="103.0" y="633.2" text-anchor="start">Tierra del Fuego</text></a></svg>
 </div>
-</header>
+</section>
 
 <section id="que-hacemos">
 <div class="wrap quees">
@@ -484,6 +517,99 @@ footer small{grid-column:1/-1;color:var(--tenue);font-size:15px}
 </div>
 </footer>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const hero=document.getElementById('inicio'),canvas=document.getElementById('cielo'),slot=document.getElementById('sol-slot');
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'})}catch(e){canvas.remove()}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,.1,200);cam.position.set(0,0,20);
+const tanF=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+const visH=z=>2*(20-z)*tanF, visW=z=>visH(z)*cam.aspect;
+const loader=new THREE.TextureLoader();
+const tex=(u,srgb=true,cb)=>{const t=loader.load(u,cb);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=4;return t};
+const vs='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+
+// Cielo: degradé con resplandor que sigue al sol
+const skyU={uT:{value:0},uSun:{value:new THREE.Vector2(.5,.5)},uAsp:{value:1}};
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({uniforms:skyU,vertexShader:vs,depthWrite:false,fragmentShader:`
+uniform float uT;uniform vec2 uSun;uniform float uAsp;varying vec2 vUv;
+void main(){vec3 top=vec3(.12,.58,.84),mid=vec3(.38,.71,.91),bot=vec3(.64,.83,.95);
+float y=vUv.y;vec3 c=mix(bot,mid,smoothstep(0.,.55,y));c=mix(c,top,smoothstep(.55,1.,y));
+vec2 d=(vUv-uSun)*vec2(uAsp,1.);float g=exp(-dot(d,d)*5.)*(.13+.03*sin(uT*.8));
+c+=vec3(1.,.84,.5)*g;gl_FragColor=vec4(c,1.);}`}));
+sky.position.z=-60;sky.renderOrder=-10;scene.add(sky);
+
+// Nubes en capas de profundidad
+const fuentes=[['nube1',600/397],['nube2',310/392],['nube3',370/167],['nube4',1000/400],['nube5',600/330]].map(([n,a])=>({t:tex('/brand/'+n+'.webp'),a}));
+const nubes=[];const rnd=(a,b)=>a+Math.random()*(b-a);
+const capas=[[-48,4,.3,.48],[-30,3,.24,.38],[-16,2,.2,.3],[5,2,.13,.2]];
+capas.forEach(([z,n,f0,f1])=>{for(let i=0;i<n;i++){const s=fuentes[(i*3+Math.abs(z))%fuentes.length];
+const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:s.t,transparent:true,depthWrite:false,opacity:z>0?.75:.92}));
+const c={m,z,a:s.a,f:rnd(f0,f1),u:Math.random(),v:(i%2?rnd(.2,.44):rnd(-.46,-.22)),ph:rnd(0,6.28),vel:(z>0?.016:.006+.007*(z+48)/32)*rnd(.8,1.2)};
+if(z>0)c.v=rnd(-.48,-.3);
+m.position.z=z;m.renderOrder=z>0?20:0;scene.add(m);nubes.push(c)}});
+
+// Sol: los rayos se mecen, el disco con </> queda firme, brillo que recorre el oro
+const solU={uMap:{value:null},uT:{value:0},uSw:{value:0},uSh:{value:1}};
+const solFrag=`uniform sampler2D uMap;uniform float uT,uSw,uSh;varying vec2 vUv;
+vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
+void main(){vec2 p=vUv-.5;float r=length(p);float k=smoothstep(.255,.29,r);
+vec2 q=rot(p*(1.-.025*k*sin(uT*1.3)),uSw*k)+.5;vec4 c=texture2D(uMap,q);
+float b=smoothstep(.9,1.,sin((p.x*.8+p.y)*8.-uT*1.4));c.rgb+=vec3(1.,.88,.6)*b*.3*c.a;
+c.rgb*=uSh;if(c.a<.02)discard;gl_FragColor=c;}`;
+const sol=new THREE.Group();scene.add(sol);
+const solTex=tex('/brand/sol.webp',false,()=>{hero.classList.add('gl');if(quieto)pintar(0)});
+const capasSol=[];
+for(let i=6;i>=0;i--){const u=THREE.UniformsUtils.clone(solU);u.uMap.value=solTex;u.uSh.value=i?.42+.04*(6-i):1;
+const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:solFrag,transparent:true,depthWrite:false}));
+m.userData.i=i;m.renderOrder=10-i;sol.add(m);capasSol.push(m)}
+// Halo cálido detrás del sol
+const hc=document.createElement('canvas');hc.width=hc.height=128;const hx=hc.getContext('2d');
+const gr=hx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,214,140,.9)');gr.addColorStop(.35,'rgba(255,200,110,.35)');gr.addColorStop(1,'rgba(255,200,110,0)');
+hx.fillStyle=gr;hx.fillRect(0,0,128,128);
+const halo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(hc),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+halo.renderOrder=1;scene.add(halo);
+
+// Mouse: parallax de cámara e inclinación del sol
+const mira=new THREE.Vector2(),suave=new THREE.Vector2();
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mira.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true});
+
+let W=1,H=1;
+function medir(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+sky.scale.set(visW(-60)*1.3,visH(-60)*1.3,1);skyU.uAsp.value=cam.aspect;if(quieto)pintar(0)}
+new ResizeObserver(medir).observe(hero);medir();
+
+const v3=new THREE.Vector3(),dir=new THREE.Vector3();
+function ubicarSol(t){const r=canvas.getBoundingClientRect(),s=slot.getBoundingClientRect();
+const nx=((s.left+s.width/2-r.left)/r.width)*2-1,ny=-(((s.top+s.height/2-r.top)/r.height)*2-1);
+v3.set(nx,ny,.5).unproject(cam);dir.copy(v3).sub(cam.position).normalize();const k=-cam.position.z/dir.z;
+const size=s.height/r.height*visH(0);
+sol.position.copy(cam.position).addScaledVector(dir,k);sol.position.y+=Math.sin(t*.9)*size*.015;
+capasSol.forEach(m=>{m.scale.set(size,size,1);m.position.z=-m.userData.i*size*.012});
+sol.rotation.y=suave.x*.45+Math.sin(t*.45)*.08;sol.rotation.x=-suave.y*.35+Math.cos(t*.37)*.05;
+halo.position.set(sol.position.x,sol.position.y,-1.5);const hs=size*(2.6+.12*Math.sin(t*1.1));halo.scale.set(hs,hs,1);halo.material.opacity=.3+.06*Math.sin(t*1.1);
+skyU.uSun.value.set((nx+1)/2,(ny+1)/2)}
+
+let ult=performance.now(),t=0,activo=true;
+function pintar(dt){
+suave.lerp(mira,Math.min(1,dt*2.5));
+cam.position.x=suave.x*1.1;cam.position.y=suave.y*.7;
+nubes.forEach(c=>{const w=visW(c.z),h=visH(c.z),cw=w*c.f;c.u+=c.vel*dt/(c.f+.5);
+const span=w+cw;let x=((c.u%1)+1)%1*span-span/2;c.m.position.x=x;c.m.position.y=c.v*h+Math.sin(t*.12+c.ph)*h*.01;
+c.m.scale.set(cw,cw/c.a,1)});
+capasSol.forEach(m=>{m.material.uniforms.uT.value=t;m.material.uniforms.uSw.value=Math.sin(t*.5)*.1});
+skyU.uT.value=t;ubicarSol(t);renderer.render(scene,cam)}
+function bucle(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;t+=dt;if(activo)pintar(dt);requestAnimationFrame(bucle)}
+if(quieto){THREE.DefaultLoadingManager.onLoad=()=>pintar(0);pintar(0)}
+else{new IntersectionObserver(e=>{activo=e[0].isIntersecting}).observe(hero);requestAnimationFrame(bucle)}
+}
+</script>
 <script>
 // Video: arranca en silencio; el botón activa o apaga el sonido.
 const video=document.getElementById('video'),sonido=document.getElementById('sonido');
