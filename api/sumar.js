@@ -7,6 +7,40 @@ const TAMANOS = ['', 'Menos de 50', '50 a 200', '200 a 500', '500 a 1.000', 'Má
 const limpio = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const esUrl = (v) => !v || /^https?:\/\/[^\s]+\.[^\s]+$/i.test(v);
 
+// Aviso de solicitud nueva. Es opcional y nunca frena el formulario:
+// - AVISO_WEBHOOK_URL: webhook de Discord o Slack.
+// - RESEND_API_KEY + AVISO_EMAIL: mail por Resend (AVISO_REMITENTE para cambiar el remitente).
+// El aviso solo lleva el nombre, el tipo y la provincia; los datos de contacto se ven en /admin.
+async function avisar(d, host) {
+  const que = { dev: 'Comunidad .dev', aliada: 'Comunidad aliada', crear: 'Quieren crear una .dev' }[d.tipo];
+  const texto = `Nueva solicitud en Argentina.dev. ${que}: ${d.comunidad || 'sin nombre todavía'} (${d.provincia}). Mirala en https://${host}/admin`;
+  const envios = [];
+  const espera = () => AbortSignal.timeout(4000);
+  if (process.env.AVISO_WEBHOOK_URL) {
+    envios.push(fetch(process.env.AVISO_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: texto, text: texto, allowed_mentions: { parse: [] } }),
+      signal: espera(),
+    }));
+  }
+  if (process.env.RESEND_API_KEY && process.env.AVISO_EMAIL) {
+    envios.push(fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.AVISO_REMITENTE || 'Argentina.dev <onboarding@resend.dev>',
+        to: [process.env.AVISO_EMAIL],
+        subject: `Nueva solicitud: ${d.comunidad || d.provincia}`,
+        text: texto,
+      }),
+      signal: espera(),
+    }));
+  }
+  const r = await Promise.allSettled(envios);
+  r.forEach((x) => { if (x.status === 'rejected' || (x.value && !x.value.ok)) console.error('No salió un aviso', x.reason || x.value.status); });
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -56,6 +90,7 @@ export default async function handler(req, res) {
       contentType: 'application/json',
       addRandomSuffix: true,
     });
+    try { await avisar(d, req.headers.host || 'argentinadev.vercel.app'); } catch (e) { console.error('No salió el aviso', e); }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('No se pudo guardar la solicitud', e);

@@ -16,6 +16,8 @@ La red que une a las comunidades .dev de todas las provincias argentinas.
 | `robots.txt`, `sitemap.xml` | Para buscadores. Si cambia el dominio, actualizalo acá y en las etiquetas `canonical` y `og:` de `index.html` |
 | `apple-touch-icon.png` | Ícono al guardar el sitio en la pantalla de inicio |
 | `api/sumar.js` | Función serverless del formulario "Sumá tu comunidad" |
+| `admin/index.html` | Panel `/admin` para leer las solicitudes del formulario. Pide clave |
+| `api/solicitudes.js` | Entrega las solicitudes al panel, solo con la clave correcta |
 | `api/preview.js` | Vista previa automática de una comunidad: sirve la imagen para compartir de su sitio, con caché de una semana |
 | `logo.svg`, `favicon.svg` | Sol de Argentina.dev |
 
@@ -35,6 +37,22 @@ También se puede usar el formulario del sitio: https://argentinadev.vercel.app/
 ## Formulario
 
 `api/sumar.js` guarda cada solicitud como JSON privado en Vercel Blob (`comunidades/`). Necesita la variable de entorno `BLOB_READ_WRITE_TOKEN`, que ya está configurada en el proyecto de Vercel. No la subas al repo.
+
+## Panel de solicitudes (/admin)
+
+https://argentinadev.vercel.app/admin muestra lo que llega por el formulario: comunidad, provincia, descripción y datos de contacto, con las nuevas marcadas desde la última visita.
+
+Para habilitarlo, agregá en Vercel (Settings → Environment Variables) la variable `ADMIN_PASSWORD` con una clave de 12 caracteres o más y volvé a desplegar. Sin esa variable el panel queda cerrado. No la subas al repo ni la compartas por chat.
+
+### Avisos de solicitud nueva (opcional)
+
+`api/sumar.js` puede avisar cada vez que entra una solicitud. El aviso lleva solo el nombre, el tipo y la provincia; el resto se ve en `/admin`.
+
+| Variable | Para qué |
+|---|---|
+| `AVISO_WEBHOOK_URL` | Webhook de Discord o Slack donde cae el aviso |
+| `RESEND_API_KEY` + `AVISO_EMAIL` | Aviso por mail con [Resend](https://resend.com) a esa dirección |
+| `AVISO_REMITENTE` | Remitente del mail, si verificaste un dominio en Resend |
 
 ## Desarrollo local
 

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Solicitudes · Argentina.dev</title>
+<meta name="theme-color" content="#0C1220">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nata+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#0C1220;--noche-2:#121A2C;--linea:#26324C;--nube:#E8F0F9;--suave:#B3C1D5;--tenue:#7F8EA6;--celeste:#74ACDF;--sol:#F5C451;--menta:#AAEEDB;--error:#F4A3A3;--fuente:"Nata Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--noche);color:var(--nube);font-family:var(--fuente);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--celeste);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--sol)}
+:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{font-weight:800;font-size:19px;text-decoration:none}
+.marca span{font-weight:300;color:var(--celeste)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--sol);color:var(--noche);font:600 17px var(--fuente);cursor:pointer}
+.btn:hover{background:#FAD67E}
+.btn:disabled{opacity:.6;cursor:wait}
+.plano{background:none;border:0;color:var(--suave);font:400 16px var(--fuente);cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
+.plano:hover{color:var(--nube)}
+main.wrap{padding-top:44px;padding-bottom:80px}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.sub{color:var(--suave);font-weight:300;margin-top:10px;max-width:34em}
+
+/* Entrada */
+#entrada form{display:flex;flex-direction:column;gap:14px;max-width:420px;margin-top:32px}
+label{font-weight:600;font-size:15px}
+input[type=password]{font:inherit;font-size:16px;color:var(--nube);background:var(--noche-2);border:1.5px solid var(--linea);border-radius:8px;padding:12px 14px;min-height:50px;width:100%}
+input[type=password]:focus{outline:none;border-color:var(--celeste);box-shadow:0 0 0 3px rgba(116,172,223,.25)}
+.aviso{font-weight:600}
+.aviso.error{color:var(--error)}
+.aviso.nota{color:var(--suave);font-weight:400}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--noche-2);padding:2px 6px;border-radius:4px}
+
+/* Lista */
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:28px;padding-bottom:16px;border-bottom:1px solid var(--linea)}
+.cuenta{color:var(--suave)}
+.cuenta b{color:var(--nube)}
+.filtros{display:flex;flex-wrap:wrap;gap:4px 18px}
+.filtros button[aria-pressed=true]{color:var(--sol);text-decoration-color:var(--sol)}
+.sol{padding:26px 0;border-bottom:1px solid var(--linea)}
+.sol .cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.sol h2{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.sol .cuando{color:var(--tenue);font-size:15px;font-variant-numeric:tabular-nums}
+.sol .que{color:var(--celeste);font-size:15px;margin-top:2px}
+.nueva{display:inline-block;margin-left:10px;padding:1px 8px;border-radius:6px;background:var(--sol);color:var(--noche);font-size:13px;font-weight:600;vertical-align:middle}
+.sol .texto{margin-top:12px;color:var(--nube);font-weight:300;white-space:pre-wrap;overflow-wrap:anywhere}
+.sol dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 16px;margin-top:16px;font-size:16px}
+.sol dt{color:var(--tenue)}
+.sol dd{overflow-wrap:anywhere}
+.sol .acc{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-weight:600}
+.sol .acc a,.sol .acc button{padding:8px 0;min-height:auto}
+.vacio{margin-top:40px;color:var(--suave);font-weight:300;font-size:19px;max-width:30em}
+@media (max-width:520px){.sol dl{grid-template-columns:1fr;gap:0}.sol dt{margin-top:8px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="marca" href="/">Argentina<span>.dev</span></a><button class="plano" id="salir" type="button" hidden>Salir</button></div></header>
+
+<main class="wrap">
+<section id="entrada">
+<h1>Solicitudes</h1>
+<p class="sub">Acá llega lo que la gente carga en el formulario "Sumá tu comunidad". Entrá con la clave de administración.</p>
+<form id="f-entrar" novalidate>
+<label for="clave">Clave de administración</label>
+<input id="clave" name="clave" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Entrar</button>
+<p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section id="panel" hidden>
+<h1>Solicitudes</h1>
+<div class="barra">
+<p class="cuenta" id="cuenta"></p>
+<div class="filtros" role="group" aria-label="Filtrar por tipo">
+<button class="plano" type="button" data-f="" aria-pressed="true">Todas</button>
+<button class="plano" type="button" data-f="dev" aria-pressed="false">.dev</button>
+<button class="plano" type="button" data-f="aliada" aria-pressed="false">Aliadas</button>
+<button class="plano" type="button" data-f="crear" aria-pressed="false">Quieren crear</button>
+</div>
+</div>
+<ul id="lista"></ul>
+<p class="vacio" id="vacio" hidden></p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const entrada=$('entrada'),panel=$('panel'),aviso=$('aviso'),lista=$('lista'),vacio=$('vacio'),salir=$('salir');
+const guardar={leer:k=>{try{return sessionStorage.getItem(k)}catch{return null}},poner:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}},quitar:k=>{try{sessionStorage.removeItem(k)}catch{}}};
+const visto={leer:()=>{try{return localStorage.getItem('adev-visto')||''}catch{return ''}},poner:v=>{try{localStorage.setItem('adev-visto',v)}catch{}}};
+const TIPOS={dev:'Comunidad .dev',aliada:'Comunidad aliada',crear:'Quiere crear la .dev de su provincia'};
+let datos=[],filtro='',vistoAntes='';
+
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const link=(txt,href)=>{const a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a};
+const esWeb=u=>/^https?:\/\/\S+$/i.test(u||'');
+const fecha=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('es-AR',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+
+function fila(dt,valor){if(!valor)return null;const f=document.createDocumentFragment();f.append(el('dt',null,dt));const dd=el('dd');if(valor instanceof Node)dd.append(valor);else dd.textContent=valor;f.append(dd);return f}
+
+function pintar(){
+  lista.textContent='';
+  const ver=datos.filter(s=>!filtro||s.tipo===filtro);
+  const nuevas=datos.filter(s=>vistoAntes&&s.fecha>vistoAntes).length;
+  $('cuenta').innerHTML='';
+  $('cuenta').append(el('b',null,String(datos.length)),document.createTextNode(datos.length===1?' solicitud':' solicitudes'));
+  if(nuevas)$('cuenta').append(document.createTextNode(', '+nuevas+(nuevas===1?' nueva':' nuevas')+' desde tu última visita'));
+  vacio.hidden=ver.length>0;
+  if(!ver.length)vacio.textContent=datos.length?'No hay solicitudes de este tipo.':'Todavía no llegó ninguna solicitud. Cuando alguien complete el formulario, aparece acá.';
+  for(const s of ver){
+    const li=el('li','sol');
+    const cab=el('div','cab');
+    const h=el('h2',null,s.comunidad||('Nueva .dev en '+(s.provincia||'una provincia')));
+    if(vistoAntes&&s.fecha>vistoAntes)h.append(el('span','nueva','Nueva'));
+    cab.append(h,el('p','cuando',fecha(s.fecha)));
+    li.append(cab,el('p','que',[TIPOS[s.tipo]||s.tipo,[s.ciudad,s.provincia].filter(Boolean).join(', ')].filter(Boolean).join(' en ')));
+    if(s.descripcion)li.append(el('p','texto',s.descripcion));
+    const dl=el('dl');
+    const ig=(s.instagram||'').trim().replace(/^@/,'');
+    [fila('Miembros',s.miembros),
+     fila('Sitio',s.sitio&&(esWeb(s.sitio)?link(s.sitio,s.sitio):s.sitio)),
+     fila('Instagram',ig&&(/^[\w.]+$/.test(ig)?link('@'+ig,'https://www.instagram.com/'+ig+'/'):s.instagram)),
+     fila('Otros links',s.redes),
+     fila('Contacto',s.contacto),
+     fila('Email',s.email),
+     fila('WhatsApp',s.telefono),
+     fila('Publicar',s.publicar?'Sí, pueden mostrar la comunidad en el sitio':'No autorizó mostrarla todavía')
+    ].forEach(f=>f&&dl.append(f));
+    li.append(dl);
+    const acc=el('div','acc');
+    if(s.email){const a=el('a',null,'Escribirle por mail');a.href='mailto:'+encodeURIComponent(s.email).replace('%40','@')+'?subject='+encodeURIComponent('Tu solicitud en Argentina.dev');acc.append(a);
+      const c=el('button','plano','Copiar email');c.type='button';c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(s.email);c.textContent='Email copiado'}catch{c.textContent='No se pudo copiar'}});acc.append(c)}
+    const tel=(s.telefono||'').replace(/\D/g,'');
+    if(tel.length>=8)acc.append(link('Abrir WhatsApp','https://wa.me/'+tel));
+    if(acc.children.length)li.append(acc);
+    lista.append(li);
+  }
+}
+
+async function cargar(clave,desdeForm){
+  const btn=document.querySelector('#f-entrar button');btn.disabled=true;aviso.className='aviso';aviso.textContent=desdeForm?'Buscando solicitudes…':'';
+  try{
+    const r=await fetch('/api/solicitudes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clave})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){
+      guardar.poner('adev-clave',clave);
+      datos=(j.solicitudes||[]).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+      vistoAntes=visto.leer();if(datos[0])visto.poner(datos[0].fecha);
+      entrada.hidden=true;panel.hidden=false;salir.hidden=false;pintar();
+    }else{
+      guardar.quitar('adev-clave');aviso.className='aviso error';
+      if(r.status===401)aviso.textContent='La clave no es correcta.';
+      else if(j.error==='sin_configurar'){aviso.className='aviso nota';aviso.innerHTML='El panel todavía no tiene clave. En Vercel, agregá la variable de entorno <code>ADMIN_PASSWORD</code> (12 caracteres o más) al proyecto y volvé a desplegar.'}
+      else aviso.textContent='No pudimos leer las solicitudes. Probá de nuevo en un rato.';
+    }
+  }catch{aviso.className='aviso error';aviso.textContent='No hay conexión con el servidor. Probá de nuevo.'}
+  finally{btn.disabled=false}
+}
+
+$('f-entrar').addEventListener('submit',e=>{e.preventDefault();const c=$('clave').value;if(!c){aviso.className='aviso error';aviso.textContent='Escribí la clave.';$('clave').focus();return}cargar(c,true)});
+salir.addEventListener('click',()=>{guardar.quitar('adev-clave');datos=[];panel.hidden=true;salir.hidden=true;entrada.hidden=false;$('clave').value='';aviso.textContent='';$('clave').focus()});
+document.querySelectorAll('.filtros button').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.f;document.querySelectorAll('.filtros button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pintar()}));
+const previa=guardar.leer('adev-clave');if(previa)cargar(previa,false);
+</script>
+</body>
+</html>
