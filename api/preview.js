@@ -5,6 +5,7 @@ const SITIOS = {
   aitinkerers: 'https://cordoba.aitinkerers.org/',
   larioja: 'https://nerdearla.com/en/blog/build-la-rioja-2026/',
   boyaca: 'https://boyaca-dev.org/',
+  doctabuilders: 'https://doctabuilders.tech/',
 };
 
 const UA = 'Mozilla/5.0 (compatible; ArgentinaDevPreview/1.0; +https://argentinadev.vercel.app)';

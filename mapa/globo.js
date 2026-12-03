@@ -50,6 +50,10 @@ const COMS = [
   { id: 'neuquen', n: 'NeuquénDev', tipo: 'dev', prov: 'Neuquén', ciudad: 'Neuquén', lat: -38.95, lon: -68.06,
     d: 'La comunidad dev de Neuquén y la Patagonia norte. Su sitio está en camino.', l: [], ev: [] },
 
+  { id: 'doctabuilders', n: 'doctabuilders', tipo: 'aliada', prov: 'Córdoba', ciudad: 'Córdoba', lat: -31.41, lon: -64.20,
+    d: 'La comunidad de builders de Córdoba: builders, founders y empresas mostrando lo que construyen.',
+    l: [['doctabuilders.tech', 'https://doctabuilders.tech'], ['Instagram', 'https://www.instagram.com/doctabuilders'], ['Discord', 'https://discord.gg/aay5Uz86kT']],
+    ev: [{ f: '3 dic 2026', t: 'Cimientos: el primer encuentro', u: 'https://doctabuilders.tech', prox: true }] },
   { id: 'aitinkerers', n: 'AI Tinkerers Córdoba', tipo: 'aliada', prov: 'Córdoba', ciudad: 'Córdoba', lat: -31.40, lon: -64.17,
     d: 'Meetups prácticos de IA con demos en vivo.', l: [['cordoba.aitinkerers.org', 'https://cordoba.aitinkerers.org']], ev: [] },
   { id: 'codear', n: 'CoDeAr', tipo: 'aliada', prov: 'Córdoba', ciudad: 'Córdoba', lat: -31.44, lon: -64.21,
