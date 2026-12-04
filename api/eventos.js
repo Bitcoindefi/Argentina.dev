@@ -24,7 +24,7 @@ const FUENTES = [
 
 const UA = 'Mozilla/5.0 (compatible; ArgentinaDevEventos/1.0; +https://argentinadev.vercel.app)';
 const MAX_HTML = 1_500_000;
-const MAX_LUMA = 8; // links a Luma que se siguen por comunidad
+const MAX_LUMA = 20; // links a Luma que se siguen por comunidad
 const TRES_HORAS = 60 * 60 * 3;
 const NO_EVENTO = /^(signin|signup|discover|home|create|pricing|explore|calendar|user|u|login|help|about|terms|privacy|ios|android|app)$/i;
 

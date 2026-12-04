@@ -18,6 +18,7 @@ La red que une a las comunidades .dev de todas las provincias argentinas.
 | `api/sumar.js` | Función serverless del formulario "Sumá tu comunidad" |
 | `admin/index.html` | Panel `/admin` para leer las solicitudes del formulario. Pide clave |
 | `api/solicitudes.js` | Entrega las solicitudes al panel, solo con la clave correcta |
+| `api/eventos.js` | Lee solo los próximos eventos del sitio de cada comunidad (datos schema.org y links a Luma), con caché de 3 horas |
 | `api/preview.js` | Vista previa automática de una comunidad: sirve la imagen para compartir de su sitio, con caché de una semana |
 | `logo.svg`, `favicon.svg` | Sol de Argentina.dev |
 
@@ -37,6 +38,15 @@ También se puede usar el formulario del sitio: https://argentinadev.vercel.app/
 ## Formulario
 
 `api/sumar.js` guarda cada solicitud como JSON privado en Vercel Blob (`comunidades/`). Necesita la variable de entorno `BLOB_READ_WRITE_TOKEN`, que ya está configurada en el proyecto de Vercel. No la subas al repo.
+
+## Eventos automáticos
+
+`/api/eventos` abre el sitio de cada comunidad de la lista `FUENTES` (en `api/eventos.js`), toma los eventos que publica con datos estructurados y sigue sus links a Luma. Devuelve solo los que vienen. La página los muestra en "Eventos de la red", en la ficha de cada comunidad y en el mapa 3D.
+
+- Para que una comunidad aparezca sola, alcanza con que publique en su sitio el link a sus eventos de Luma (o datos `schema.org/Event`). Después agregala a `FUENTES` con el mismo `id` de su ficha.
+- `/api/eventos?diag=1` muestra qué se encontró en cada fuente. Sirve para ver por qué una comunidad no trae nada.
+- Los eventos cargados a mano en `#proximos` siguen funcionando como respaldo. Si el mismo evento llega solo, se muestra una sola vez.
+- Hoy no traen eventos por esta vía los sitios que no publican links a Luma ni datos estructurados, ni los grupos de Meetup.
 
 ## Panel de solicitudes (/admin)
 

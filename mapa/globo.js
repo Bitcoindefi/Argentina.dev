@@ -54,6 +54,9 @@ const COMS = [
     d: 'La comunidad de builders de Córdoba: builders, founders y empresas mostrando lo que construyen.',
     l: [['doctabuilders.tech', 'https://doctabuilders.tech'], ['Instagram', 'https://www.instagram.com/doctabuilders'], ['Discord', 'https://discord.gg/aay5Uz86kT']],
     ev: [{ f: '3 dic 2026', t: 'Cimientos: el primer encuentro', u: 'https://doctabuilders.tech', prox: true }] },
+  { id: 'jovenesporelclima', n: 'Jóvenes por el Clima', tipo: 'aliada', prov: 'CABA', ciudad: 'Buenos Aires', lat: -34.61, lon: -58.38,
+    d: 'Movimiento climático juvenil nacido en Argentina en 2019. Trabaja en educación, comunicación, organización comunitaria e incidencia política.',
+    l: [['jovenesporelclima.org.ar', 'https://jovenesporelclima.org.ar/'], ['Instagram', 'https://www.instagram.com/jovenesporelclimarg']], ev: [] },
   { id: 'aitinkerers', n: 'AI Tinkerers Córdoba', tipo: 'aliada', prov: 'Córdoba', ciudad: 'Córdoba', lat: -31.40, lon: -64.17,
     d: 'Meetups prácticos de IA con demos en vivo.', l: [['cordoba.aitinkerers.org', 'https://cordoba.aitinkerers.org']], ev: [] },
   { id: 'codear', n: 'CoDeAr', tipo: 'aliada', prov: 'Córdoba', ciudad: 'Córdoba', lat: -31.44, lon: -64.21,
@@ -78,6 +81,16 @@ const COMS = [
   { id: 'boyaca', n: 'Boyacá Dev', tipo: 'hermana', prov: 'Colombia', ciudad: 'Tunja', lat: 5.54, lon: -73.37, logo: '/logos/boyaca.webp',
     d: 'Comunidad de Boyacá. Organiza BoyaConf en Tunja.', l: [['boyaca-dev.org', 'https://boyaca-dev.org']], ev: [] },
 ];
+// Eventos que /api/eventos lee solo de los sitios de cada comunidad: entran como próximos.
+fetch('/api/eventos').then(r => (r.ok ? r.json() : null)).then(j => {
+  for (const e of (j && j.eventos) || []) {
+    const c = COMS.find(x => x.id === e.c);
+    if (!c || !/^https:\/\//.test(e.u)) continue;
+    c.ev = c.ev.filter(x => x.u !== e.u);
+    c.ev.unshift({ f: new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(e.i)), t: e.t, u: e.u, prox: true });
+  }
+}).catch(() => {});
+
 const TIPO = { dev: 'Comunidad .dev', aliada: 'Comunidad aliada', hermana: 'Red hermana' };
 const CON_COMUNIDAD = new Set(COMS.filter(c => c.tipo !== 'hermana').flatMap(c => c.prov.split(' y ')));
 

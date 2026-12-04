@@ -6,6 +6,7 @@ const SITIOS = {
   larioja: 'https://nerdearla.com/en/blog/build-la-rioja-2026/',
   boyaca: 'https://boyaca-dev.org/',
   doctabuilders: 'https://doctabuilders.tech/',
+  jovenesporelclima: 'https://jovenesporelclima.org.ar/',
 };
 
 const UA = 'Mozilla/5.0 (compatible; ArgentinaDevPreview/1.0; +https://argentinadev.vercel.app)';
