@@ -257,7 +257,7 @@ footer small{grid-column:1/-1;color:var(--tenue);font-size:15px}
 }
 .hero3d{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;text-align:center;
 background:url(/brand/nube4.webp) left top/min(70vw,1000px) auto no-repeat,url(/brand/nube1.webp) left bottom/min(42vw,600px) auto no-repeat,url(/brand/nube2.webp) right bottom/min(24vw,310px) auto no-repeat,linear-gradient(#2C9FD8,#7DC2EC 70%,#9CCFF0)}
-#cielo{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+#cielo{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
 main,footer{position:relative;z-index:1}
 .hero3d.gl{background:transparent}
 .hero3d.gl::after{display:none}
@@ -697,7 +697,7 @@ const mira=new THREE.Vector2(),suave=new THREE.Vector2();
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mira.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true});
 
 let W=1,H=1;
-function medir(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+function medir(){const w=canvas.clientWidth,h=canvas.clientHeight;if(w===W&&h===H)return;W=w;H=h;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
 sky.scale.set(visW(-60)*1.3,visH(-60)*1.3,1);skyU.uAsp.value=cam.aspect;if(quieto)pintar(0)}
 addEventListener('resize',medir);medir();document.documentElement.classList.add('gl');
 
