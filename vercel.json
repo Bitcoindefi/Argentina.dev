@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/eventos.js": { "maxDuration": 30 }
+  }
+}
