@@ -17,7 +17,6 @@ const FUENTES = [
   { id: 'mardelplata', n: 'Mar del Plata Dev', lugar: 'Mar del Plata', urls: ['https://mardelplata.dev.ar/'] },
   { id: 'cuyo', n: 'CuyoConnect', lugar: 'Mendoza', urls: ['https://cuyoconnect.com/'] },
   { id: 'doctabuilders', n: 'doctabuilders', lugar: 'Córdoba', urls: ['https://doctabuilders.tech/'] },
-  { id: 'humasynk', n: 'HumaSynk', lugar: 'São Paulo', urls: ['https://www.humasynk.com/'] },
   { id: 'aitinkerers', n: 'AI Tinkerers Córdoba', lugar: 'Córdoba', urls: ['https://cordoba.aitinkerers.org/'] },
   { id: 'devros', n: 'Dev Ros', lugar: 'Rosario', urls: ['https://www.meetup.com/es-ES/DevRos/events/'] },
   { id: 'devopsmza', n: 'devs & dev-ops Mendoza', lugar: 'Mendoza', urls: ['https://www.meetup.com/es/dev-dev-ops-Mendoza/events/'] },
