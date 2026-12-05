@@ -77,7 +77,7 @@ const COMS = [
   { id: 'gamedevnqn', n: 'Gamedev Neuquén', tipo: 'aliada', prov: 'Neuquén', ciudad: 'Neuquén', lat: -38.97, lon: -68.09,
     d: 'Más de 200 personas que hacen videojuegos. Organiza DevPlay Neuquén.', l: [], ev: [] },
 
-  { id: 'bolivia', n: 'Bolivia.dev', tipo: 'hermana', prov: 'Bolivia', ciudad: 'La Paz', lat: -16.50, lon: -68.12, d: 'Red nacional de comunidades dev de Bolivia.', l: [], ev: [] },
+  { id: 'bolivia', n: 'Bolivia.dev', tipo: 'hermana', prov: 'Bolivia', ciudad: 'La Paz', lat: -16.50, lon: -68.12, logo: '/logos/bolivia.webp', d: 'Red nacional de comunidades dev de Bolivia.', l: [], ev: [] },
   { id: 'brasil', n: 'Brasil.dev', tipo: 'hermana', prov: 'Brasil', ciudad: 'São Paulo', lat: -23.55, lon: -46.63, d: 'Red nacional de comunidades dev de Brasil.', l: [], ev: [] },
   { id: 'chile', n: 'Chile.dev', tipo: 'hermana', prov: 'Chile', ciudad: 'Santiago', lat: -33.45, lon: -70.67, d: 'Red nacional de comunidades dev de Chile.', l: [], ev: [] },
   { id: 'paraguay', n: 'Paraguay.dev', tipo: 'hermana', prov: 'Paraguay', ciudad: 'Asunción', lat: -25.26, lon: -57.58, d: 'Red nacional de comunidades dev de Paraguay.', l: [], ev: [] },
