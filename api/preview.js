@@ -7,6 +7,7 @@ const SITIOS = {
   boyaca: 'https://boyaca-dev.org/',
   doctabuilders: 'https://doctabuilders.tech/',
   jovenesporelclima: 'https://jovenesporelclima.org.ar/',
+  humasynk: 'https://www.humasynk.com/',
 };
 
 const UA = 'Mozilla/5.0 (compatible; ArgentinaDevPreview/1.0; +https://argentinadev.vercel.app)';
