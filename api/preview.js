@@ -8,7 +8,6 @@ const SITIOS = {
   doctabuilders: 'https://doctabuilders.tech/',
   jovenesporelclima: 'https://jovenesporelclima.org.ar/',
   superteam: 'https://superteam.ar/',
-  baf: 'https://blockchainacceleration.org/',
 };
 
 const UA = 'Mozilla/5.0 (compatible; ArgentinaDevPreview/1.0; +https://argentinadev.vercel.app)';
