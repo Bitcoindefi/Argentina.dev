@@ -125,6 +125,17 @@ h3.grupo+.intro{font-size:17px;margin-top:8px}
 .com{display:flex;flex-direction:column;gap:12px;scroll-margin-top:96px}
 .shot{display:block;border-radius:10px;overflow:hidden;background:var(--noche-2);margin-bottom:6px}
 .shot img{width:100%;height:auto;aspect-ratio:800/420;object-fit:cover;object-position:top}
+.carrusel{position:relative}
+.carrusel .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.carrusel .pista::-webkit-scrollbar{display:none}
+.carrusel .pista img{flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:1200/630;object-position:center}
+.carrusel .pista:focus-visible{outline:2px solid var(--sol);outline-offset:-2px}
+.carrusel button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(12,18,32,.72);color:#fff;font:400 26px/1 var(--fuente);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.carrusel button:hover{background:rgba(12,18,32,.92)}
+.carrusel button:disabled{opacity:.35;cursor:default}
+.carrusel .ant{left:8px}
+.carrusel .sig{right:8px}
+.carrusel .cuenta{position:absolute;right:10px;bottom:8px;margin:0;padding:2px 9px;border-radius:6px;background:rgba(12,18,32,.72);color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
 .shot .vacio{display:flex;align-items:center;justify-content:center;aspect-ratio:800/420;color:var(--tenue);font-size:15px}
 .com:target .shot,.lista li:target{outline:2px solid var(--sol);outline-offset:4px}
 .quien{display:flex;align-items:center;gap:12px}
@@ -510,6 +521,16 @@ html.con-globo .mapa-plano{display:none}
 <p class="desc">La casa de quienes construyen sobre Solana en Argentina. Conecta a founders, builders y equipos con oportunidades y financiamiento de ese ecosistema.</p>
 <p class="lks"><a href="https://superteam.ar/" target="_blank" rel="noopener">superteam.ar</a> <a href="https://instagram.com/superteamar" target="_blank" rel="noopener">Instagram</a> <a href="https://x.com/superteamar" target="_blank" rel="noopener">X</a> <a href="https://luma.com/superteamar" target="_blank" rel="noopener">Eventos en Luma</a></p>
 </article>
+<article class="com" id="c-team1">
+<div class="shot carrusel" role="region" aria-roledescription="carrusel" aria-label="Fotos de encuentros de Team1 en Latinoamérica">
+<div class="pista" tabindex="0"><img src="media/team1/01.jpg" alt="Foto grupal en un encuentro de Team1 sobre agentes de IA en Avalanche" width="1200" height="630" loading="eager"><img src="media/team1/02.jpg" alt="Estudiantes en un aula, varios con remeras de Team1 LatAm" width="1200" height="630" loading="lazy"><img src="media/team1/03.jpg" alt="Asistentes sentados en un domo durante un evento de Team1 LatAm" width="1200" height="630" loading="lazy"><img src="media/team1/04.jpg" alt="Grupo en un asado de la comunidad, con carteles de Team1" width="1200" height="630" loading="lazy"><img src="media/team1/05.jpg" alt="Equipo de fútbol con camisetas de Team1 en una cancha" width="1200" height="630" loading="lazy"><img src="media/team1/06.jpg" alt="Grupo disfrazado en un evento de Team1 en una universidad" width="1200" height="630" loading="lazy"><img src="media/team1/07.jpg" alt="Charla en un auditorio universitario" width="1200" height="630" loading="lazy"><img src="media/team1/08.jpg" alt="Grupo con gorras de Team1 frente a banners de Core y Team1" width="1200" height="630" loading="lazy"><img src="media/team1/09.jpg" alt="Foto grupal en un auditorio, junto a un banner de Team1" width="1200" height="630" loading="lazy"><img src="media/team1/10.jpg" alt="Taller en un aula con computadoras" width="1200" height="630" loading="lazy"><img src="media/team1/11.jpg" alt="Grupo saludando con una bandera de Team1 LatAm" width="1200" height="630" loading="lazy"></div>
+<button class="ant" type="button" aria-label="Foto anterior">&#8249;</button><button class="sig" type="button" aria-label="Foto siguiente">&#8250;</button>
+<p class="cuenta" aria-live="polite"><span>1</span> de 11</p>
+</div>
+<div class="quien"><div><h3>Team1 Argentina</h3><p class="prov">Argentina</p></div></div>
+<p class="desc">Capítulo argentino de Avalanche Team1, el programa global de comunidad de Avalanche: meetups, talleres y apoyo a quienes construyen en ese ecosistema. Las fotos son de encuentros de Team1 en Latinoamérica.</p>
+<p class="lks"><a href="https://community.avax.network" target="_blank" rel="noopener">Avalanche Team1</a></p>
+</article>
 <article class="com" id="c-aitinkerers">
 <a class="shot" href="https://cordoba.aitinkerers.org" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img data-auto src="/api/preview?c=aitinkerers" alt="Portada del sitio de AI Tinkerers Córdoba" width="800" height="420" loading="lazy"></a>
 <div class="quien"><div><h3>AI Tinkerers Córdoba</h3><p class="prov">Córdoba</p></div></div>
@@ -524,7 +545,6 @@ html.con-globo .mapa-plano{display:none}
 </article>
 </div>
 <ul class="lista">
-<li id="c-team1"><h4>Team1 Argentina</h4><p class="prov">Argentina</p><p class="desc">Capítulo argentino de Avalanche Team1, el programa global de comunidad de Avalanche: meetups, talleres y apoyo a quienes construyen en ese ecosistema.</p><a href="https://community.avax.network" target="_blank" rel="noopener">Avalanche Team1</a></li>
 <li id="c-baf"><h4>Blockchain Acceleration Foundation (BAF)</h4><p class="prov">Internacional</p><p class="desc">Organización sin fines de lucro que impulsa la educación y la adopción de blockchain junto a clubes universitarios, con cursos, hackatones y becas para estudiantes de Latinoamérica.</p><a href="https://blockchainacceleration.org" target="_blank" rel="noopener">blockchainacceleration.org</a></li>
 <li id="c-humasynk"><h4>HumaSynk</h4><p class="prov">São Paulo, Brasil</p><p class="desc">Plataforma brasileña que conecta comunidades de builders y developers con empresas e inversores. Impulsa DevConverge LATAM y AI Conf'Roll en São Paulo.</p><a href="https://www.humasynk.com/" target="_blank" rel="noopener">humasynk.com</a></li>
 <li><h4>Dev Ros</h4><p class="prov">Santa Fe</p><p class="desc">Devs de Rosario: todas las tecnologías en un mismo lugar.</p><a href="https://www.meetup.com/es-ES/DevRos/" target="_blank" rel="noopener">Meetup</a></li>
@@ -838,6 +858,20 @@ finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
     const antes=ficha.querySelector('.lks');antes?antes.before(p):ficha.append(p);
   }
 })();
+
+// Carruseles de fotos: se deslizan con el dedo, con las flechas o con el teclado.
+document.querySelectorAll('.carrusel').forEach(c=>{
+  const pista=c.querySelector('.pista'),ant=c.querySelector('.ant'),sig=c.querySelector('.sig'),num=c.querySelector('.cuenta span');
+  const total=pista.children.length;
+  const actual=()=>Math.round(pista.scrollLeft/pista.clientWidth);
+  const ir=i=>pista.scrollTo({left:Math.max(0,Math.min(total-1,i))*pista.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  const marcar=()=>{const i=actual();num.textContent=i+1;ant.disabled=i<=0;sig.disabled=i>=total-1};
+  ant.addEventListener('click',()=>ir(actual()-1));
+  sig.addEventListener('click',()=>ir(actual()+1));
+  pista.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();ir(actual()-1)}else if(e.key==='ArrowRight'){e.preventDefault();ir(actual()+1)}});
+  pista.addEventListener('scroll',()=>requestAnimationFrame(marcar),{passive:true});
+  marcar();
+});
 </script>
 </body>
 </html>
