@@ -786,15 +786,16 @@ const ordenarEventos=fin=>{
   const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}).format(new Date());
   const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const todos=[...caja.querySelectorAll('.prox[data-fin]')];
-  todos.filter(a=>a.dataset.fin<hoy).sort((x,y)=>x.dataset.fin.localeCompare(y.dataset.fin)).forEach(a=>{
-    const [an,me,di]=a.dataset.fin.split('-').map(Number),l=a.querySelector('[data-cta]'),t=a.querySelector('h3');
+  const ini=a=>a.dataset.ini||a.dataset.fin;
+  todos.filter(a=>a.dataset.fin<hoy).sort((x,y)=>ini(x).localeCompare(ini(y))).forEach(a=>{
+    const [an,me,di]=(a.dataset.ini||a.dataset.fin).split('-').map(Number),l=a.querySelector('[data-cta]'),t=a.querySelector('h3');
     const li=document.createElement('li'),f=document.createElement('p'),h=document.createElement('h3'),c=document.createElement('p');
     f.className='fecha';f.textContent=di+' '+MES[me-1]+' '+an;
     if(l&&/^https:\/\//.test(l.href)){const e=document.createElement('a');e.href=l.href;e.target='_blank';e.rel='noopener';e.textContent=t?t.textContent:'';h.append(e)}else h.textContent=t?t.textContent:'';
     c.className='evcom';c.textContent=a.dataset.donde||'';
     li.append(f,h,c);archivo.prepend(li);a.remove();
   });
-  const vienen=todos.filter(a=>a.dataset.fin>=hoy).sort((x,y)=>x.dataset.fin.localeCompare(y.dataset.fin));
+  const vienen=todos.filter(a=>a.dataset.fin>=hoy).sort((x,y)=>ini(x).localeCompare(ini(y)));
   vienen.forEach((a,i)=>{a.classList.toggle('chico',i>0);caja.append(a)});
   const vacio=document.getElementById('sin-prox');if(vacio&&fin)vacio.hidden=vienen.length>0;
 };
@@ -842,7 +843,7 @@ finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
   const zona={timeZone:'America/Argentina/Buenos_Aires'};
   const hoyAr=new Intl.DateTimeFormat('en-CA',zona).format(new Date());
   // Solo lo que todavía no pasó: lo viejo ya está en el archivo.
-  const auto=((j&&j.eventos)||[]).filter(e=>e&&e.i&&new Intl.DateTimeFormat('en-CA',zona).format(new Date(e.i))>=hoyAr);if(!auto.length)return ordenarEventos(true);
+  const auto=((j&&j.eventos)||[]).filter(e=>e&&e.i&&new Intl.DateTimeFormat('en-CA',zona).format(new Date(e.f||e.i))>=hoyAr);if(!auto.length)return ordenarEventos(true);
   const f=(iso,o)=>new Intl.DateTimeFormat('es-AR',{...zona,...o}).format(new Date(iso));
   const dia=iso=>new Intl.DateTimeFormat('en-CA',zona).format(new Date(iso));
   const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -853,7 +854,7 @@ finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
   caja.querySelectorAll('.prox').forEach(a=>{const l=a.querySelector('[data-cta]');if(l&&urls.has(l.href))a.remove()});
   for(const e of auto){
     if(!web(e.u))continue;
-    const a=el('article','prox');a.dataset.fin=dia(e.i);a.dataset.auto='';a.dataset.donde=[e.cn,e.l].filter(Boolean).join(', ');
+    const a=el('article','prox');a.dataset.ini=dia(e.i);a.dataset.fin=dia(e.f||e.i);a.dataset.auto='';a.dataset.donde=[e.cn,e.l].filter(Boolean).join(', ');
     const d=el('div');
     const est=el('p','estado-ev','Lo próximo');est.dataset.estado='';
     const h=el('h3',null,e.t);
