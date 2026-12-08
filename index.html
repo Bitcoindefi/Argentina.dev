@@ -159,16 +159,15 @@ h3.grupo+.intro{font-size:17px;margin-top:8px}
 /* Agenda */
 .prox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:44px;padding-bottom:40px}
 .prox .cuando{font-size:clamp(40px,7vw,92px);font-weight:800;letter-spacing:-.03em;line-height:.95;color:var(--sol)}
-.prox.paso .cuando{color:var(--tenue)}
 .prox .estado-ev{font-size:17px;color:var(--suave);margin-bottom:10px}
 .prox h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin-top:14px}
 .prox .evcom{color:var(--suave);font-weight:300}
 .prox.chico{margin-top:0;padding-bottom:28px}
 .prox.chico .cuando{font-size:clamp(26px,3.4vw,40px)}
 .prox.chico .estado-ev{display:none}
-.prox.chico.paso .estado-ev{display:block;margin-bottom:4px;font-size:15px}
 .prox.chico h3{font-size:20px;margin-top:8px}
 .auto-nota{color:var(--tenue);font-size:15px;margin:-8px 0 28px}
+.sin-prox{color:var(--suave);font-weight:300;margin:36px 0 40px;max-width:34em}
 .prox-ev{font-size:15px;color:var(--suave)}
 .prox-ev a{font-weight:600;text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .lista .prox-ev{grid-column:1/-1}
@@ -578,7 +577,7 @@ html.con-globo .mapa-plano{display:none}
 <div class="wrap">
 <h2>Eventos de la red</h2>
 <div id="proximos">
-<article class="prox" data-fin="2026-12-03">
+<article class="prox" data-fin="2026-12-03" data-donde="doctabuilders, Córdoba">
 <div>
 <p class="estado-ev" data-estado>Lo próximo</p>
 <p class="cuando">3 de diciembre</p>
@@ -587,7 +586,7 @@ html.con-globo .mapa-plano{display:none}
 </div>
 <a class="btn" href="https://doctabuilders.tech" target="_blank" rel="noopener" data-cta>Más info</a>
 </article>
-<article class="prox" data-fin="2026-12-19">
+<article class="prox" data-fin="2026-12-19" data-donde="Mar del Plata Dev, Mar del Plata">
 <div>
 <p class="estado-ev" data-estado>Lo próximo</p>
 <p class="cuando">19 de diciembre</p>
@@ -597,6 +596,7 @@ html.con-globo .mapa-plano{display:none}
 <a class="btn" href="https://luma.com/dcnmv5a2" target="_blank" rel="noopener" data-cta>Inscribite en Luma</a>
 </article>
 </div>
+<p class="sin-prox" id="sin-prox" hidden>Todavía no hay próximos eventos anunciados. Cuando una comunidad publica uno en su sitio, aparece acá.</p>
 <p class="auto-nota" id="auto-nota" hidden></p>
 <ul class="agenda" aria-label="Eventos que ya pasaron">
 <li><p class="fecha">27 nov 2026</p><h3><a href="https://corrientes.dev.ar" target="_blank" rel="noopener">Cursor Meetup</a></h3><p class="evcom">Corrientes Dev, Corrientes</p></li>
@@ -779,7 +779,26 @@ const sinPreview=img=>{const v=document.createElement('span');v.className='vacio
 document.querySelectorAll('img[data-auto]').forEach(img=>{if(img.complete&&img.naturalWidth===0)sinPreview(img);else img.addEventListener('error',()=>sinPreview(img),{once:true})});
 
 // Evento destacado: cuando pasa la fecha deja de anunciarse como próximo.
-document.querySelectorAll('.prox[data-fin]').forEach(e=>{if(new Date(e.dataset.fin+'T23:59:59-03:00')<new Date()){e.classList.add('paso');e.querySelector('[data-estado]').textContent='Ya pasó';e.querySelector('[data-cta]').textContent='Ver el evento'}});
+// Eventos: lo que ya pasó baja solo al archivo, y arriba queda solo lo que viene.
+// "fin" avisa que ya se leyeron los eventos automáticos: recién ahí se dice si no hay ninguno.
+const ordenarEventos=fin=>{
+  const caja=document.getElementById('proximos'),archivo=document.querySelector('.agenda');if(!caja||!archivo)return;
+  const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}).format(new Date());
+  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const todos=[...caja.querySelectorAll('.prox[data-fin]')];
+  todos.filter(a=>a.dataset.fin<hoy).sort((x,y)=>x.dataset.fin.localeCompare(y.dataset.fin)).forEach(a=>{
+    const [an,me,di]=a.dataset.fin.split('-').map(Number),l=a.querySelector('[data-cta]'),t=a.querySelector('h3');
+    const li=document.createElement('li'),f=document.createElement('p'),h=document.createElement('h3'),c=document.createElement('p');
+    f.className='fecha';f.textContent=di+' '+MES[me-1]+' '+an;
+    if(l&&/^https:\/\//.test(l.href)){const e=document.createElement('a');e.href=l.href;e.target='_blank';e.rel='noopener';e.textContent=t?t.textContent:'';h.append(e)}else h.textContent=t?t.textContent:'';
+    c.className='evcom';c.textContent=a.dataset.donde||'';
+    li.append(f,h,c);archivo.prepend(li);a.remove();
+  });
+  const vienen=todos.filter(a=>a.dataset.fin>=hoy).sort((x,y)=>x.dataset.fin.localeCompare(y.dataset.fin));
+  vienen.forEach((a,i)=>{a.classList.toggle('chico',i>0);caja.append(a)});
+  const vacio=document.getElementById('sin-prox');if(vacio&&fin)vacio.hidden=vienen.length>0;
+};
+ordenarEventos(false);
 
 // Formulario
 const form=document.getElementById('form-sumar');
@@ -819,9 +838,11 @@ finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
 // Lo cargado a mano en #proximos queda de respaldo y se mezcla con lo que llega.
 (async()=>{
   const caja=document.getElementById('proximos');if(!caja)return;
-  let j;try{const r=await fetch('/api/eventos');if(!r.ok)return;j=await r.json()}catch{return}
-  const auto=(j&&j.eventos)||[];if(!auto.length)return;
+  let j;try{const r=await fetch('/api/eventos');if(!r.ok)return ordenarEventos(true);j=await r.json()}catch{return ordenarEventos(true)}
   const zona={timeZone:'America/Argentina/Buenos_Aires'};
+  const hoyAr=new Intl.DateTimeFormat('en-CA',zona).format(new Date());
+  // Solo lo que todavía no pasó: lo viejo ya está en el archivo.
+  const auto=((j&&j.eventos)||[]).filter(e=>e&&e.i&&new Intl.DateTimeFormat('en-CA',zona).format(new Date(e.i))>=hoyAr);if(!auto.length)return ordenarEventos(true);
   const f=(iso,o)=>new Intl.DateTimeFormat('es-AR',{...zona,...o}).format(new Date(iso));
   const dia=iso=>new Intl.DateTimeFormat('en-CA',zona).format(new Date(iso));
   const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -832,7 +853,7 @@ finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
   caja.querySelectorAll('.prox').forEach(a=>{const l=a.querySelector('[data-cta]');if(l&&urls.has(l.href))a.remove()});
   for(const e of auto){
     if(!web(e.u))continue;
-    const a=el('article','prox');a.dataset.fin=dia(e.i);a.dataset.auto='';
+    const a=el('article','prox');a.dataset.fin=dia(e.i);a.dataset.auto='';a.dataset.donde=[e.cn,e.l].filter(Boolean).join(', ');
     const d=el('div');
     const est=el('p','estado-ev','Lo próximo');est.dataset.estado='';
     const h=el('h3',null,e.t);
@@ -841,12 +862,7 @@ finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
     const b=el('a','btn',/\/\/(lu\.ma|luma\.com)\//.test(e.u)?'Inscribite en Luma':'Ver el evento');b.href=e.u;b.target='_blank';b.rel='noopener';b.dataset.cta='';
     a.append(d,b);caja.append(a);
   }
-  // Orden: primero lo que viene, de más cerca a más lejos; después lo que ya pasó.
-  const hoy=dia(new Date());
-  const todos=[...caja.querySelectorAll('.prox')];
-  const vienen=todos.filter(a=>a.dataset.fin>=hoy).sort((x,y)=>x.dataset.fin.localeCompare(y.dataset.fin));
-  const pasaron=todos.filter(a=>a.dataset.fin<hoy).sort((x,y)=>y.dataset.fin.localeCompare(x.dataset.fin));
-  [...vienen,...pasaron].forEach((a,i)=>{a.classList.toggle('chico',i>0);caja.append(a)});
+  ordenarEventos(true);
   const nota=document.getElementById('auto-nota');
   if(nota&&j.actualizado){nota.textContent='Los eventos se leen solos de los sitios de cada comunidad. Última lectura: '+f(j.actualizado,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hour12:false})+' h.';nota.hidden=false}
   // En la ficha de cada comunidad, su próximo evento.

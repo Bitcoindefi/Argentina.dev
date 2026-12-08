@@ -31,7 +31,7 @@ La red que une a las comunidades .dev de todas las provincias argentinas.
 5. Actualizá los números de la leyenda (`.leyenda`) y quitá la provincia de los botones de `#sumar`.
 6. Abrí un pull request.
 
-Para sumar un evento que ya pasó, agregá un `<li>` en la lista `.agenda` de la sección `#eventos`. El próximo evento va en el `<article class="prox">`: cambiá la fecha visible y `data-fin` (AAAA-MM-DD). Cuando pasa esa fecha, deja de anunciarse como próximo solo.
+Para anunciar un evento a mano, copiá un `<article class="prox">` dentro de `#proximos` y cambiá la fecha visible, `data-fin` (AAAA-MM-DD) y `data-donde` (comunidad y ciudad). Cuando pasa esa fecha, el evento baja solo a la lista `.agenda` de eventos que ya pasaron. Para sumar directo un evento pasado, agregá un `<li>` en `.agenda`. En `mapa/globo.js` cada evento lleva `i` (AAAA-MM-DD): se marca como próximo solo mientras esa fecha no pasó.
 
 También se puede usar el formulario del sitio: https://argentinadev.vercel.app/#sumar
 

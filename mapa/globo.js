@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // ---------- Datos ----------
-// tipo: dev | aliada | hermana. ev: eventos { f: fecha, t: título, u: link, prox: true si es próximo }
+// tipo: dev | aliada | hermana. ev: eventos { i: fecha AAAA-MM-DD, f: fecha para mostrar, t: título, u: link }. Si "i" es hoy o más adelante, se marca solo como próximo.
 const COMS = [
   { id: 'salta', n: 'SaltaDev', tipo: 'dev', prov: 'Salta', ciudad: 'Salta', lat: -24.78, lon: -65.42, logo: '/logos/salta.webp',
     d: 'Más de 1.000 miembros. Organizó PunaTech 2026, con ideathon y hackatón en Salta.',
@@ -41,7 +41,7 @@ const COMS = [
   { id: 'mardelplata', n: 'Mar del Plata Dev', tipo: 'dev', prov: 'Buenos Aires', ciudad: 'Mar del Plata', lat: -38.00, lon: -57.55, logo: '/logos/mardelplata.webp',
     d: 'El club tech de la costa atlántica: cerca de 700 personas.',
     l: [['mardelplata.dev.ar', 'https://mardelplata.dev.ar']],
-    ev: [{ f: '19 dic 2026', t: 'Happy Hour de fin de año', u: 'https://luma.com/dcnmv5a2', prox: true }] },
+    ev: [{ i: '2026-12-19', f: '19 dic 2026', t: 'Happy Hour de fin de año', u: 'https://luma.com/dcnmv5a2' }] },
   { id: 'cuyo', n: 'CuyoConnect', tipo: 'dev', prov: 'Mendoza', ciudad: 'Mendoza', lat: -32.89, lon: -68.85, logo: '/logos/cuyo.webp',
     d: 'Eventos, hackatones y meetups en Mendoza para toda la región de Cuyo.',
     l: [['cuyoconnect.com', 'https://cuyoconnect.com'], ['Instagram', 'https://www.instagram.com/cuyoconnect/']], ev: [] },
@@ -53,7 +53,7 @@ const COMS = [
   { id: 'doctabuilders', n: 'doctabuilders', tipo: 'aliada', prov: 'Córdoba', ciudad: 'Córdoba', lat: -31.41, lon: -64.20,
     d: 'La comunidad de builders de Córdoba: builders, founders y empresas mostrando lo que construyen.',
     l: [['doctabuilders.tech', 'https://doctabuilders.tech'], ['Instagram', 'https://www.instagram.com/doctabuilders'], ['Discord', 'https://discord.gg/aay5Uz86kT']],
-    ev: [{ f: '3 dic 2026', t: 'Cimientos: el primer encuentro', u: 'https://doctabuilders.tech', prox: true }] },
+    ev: [{ i: '2026-12-03', f: '3 dic 2026', t: 'Cimientos: el primer encuentro', u: 'https://doctabuilders.tech' }] },
   { id: 'jovenesporelclima', n: 'Jóvenes por el Clima', tipo: 'aliada', prov: 'CABA', ciudad: 'Buenos Aires', lat: -34.61, lon: -58.38,
     d: 'Movimiento climático juvenil nacido en Argentina en 2019. Trabaja en educación, comunicación, organización comunitaria e incidencia política.',
     l: [['jovenesporelclima.org.ar', 'https://jovenesporelclima.org.ar/'], ['Instagram', 'https://www.instagram.com/jovenesporelclimarg']], ev: [] },
@@ -90,13 +90,17 @@ const COMS = [
   { id: 'boyaca', n: 'Boyacá Dev', tipo: 'hermana', prov: 'Colombia', ciudad: 'Tunja', lat: 5.54, lon: -73.37, logo: '/logos/boyaca.webp',
     d: 'Comunidad de Boyacá. Organiza BoyaConf en Tunja.', l: [['boyaca-dev.org', 'https://boyaca-dev.org']], ev: [] },
 ];
-// Eventos que /api/eventos lee solo de los sitios de cada comunidad: entran como próximos.
+// Un evento es "próximo" si su fecha es hoy o más adelante (hora de Argentina).
+const DIA = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(d);
+const HOY = DIA(new Date());
+for (const c of COMS) for (const e of c.ev) e.prox = !!e.i && e.i >= HOY;
+// Eventos que /api/eventos lee solo de los sitios de cada comunidad.
 fetch('/api/eventos').then(r => (r.ok ? r.json() : null)).then(j => {
   for (const e of (j && j.eventos) || []) {
     const c = COMS.find(x => x.id === e.c);
     if (!c || !/^https:\/\//.test(e.u)) continue;
     c.ev = c.ev.filter(x => x.u !== e.u);
-    c.ev.unshift({ f: new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(e.i)), t: e.t, u: e.u, prox: true });
+    c.ev.unshift({ f: new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(e.i)), t: e.t, u: e.u, i: DIA(new Date(e.i)), prox: DIA(new Date(e.i)) >= HOY });
   }
 }).catch(() => {});
 
