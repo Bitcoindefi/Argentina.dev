@@ -9,6 +9,7 @@ const SITIOS = {
   jovenesporelclima: 'https://jovenesporelclima.org.ar/',
   superteam: 'https://superteam.ar/',
   santafevalley: 'https://santafevalley.com.ar/',
+  aitacos: 'https://aitacos.io/',
 };
 
 const UA = 'Mozilla/5.0 (compatible; ArgentinaDevPreview/1.0; +https://argentinadev.vercel.app)';
