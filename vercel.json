@@ -1,5 +1,19 @@
 {
   "functions": {
-    "api/eventos.js": { "maxDuration": 30 }
-  }
+    "api/eventos.js": {
+      "maxDuration": 30
+    }
+  },
+  "redirects": [
+    {
+      "source": "/presentación",
+      "destination": "/presentacion",
+      "permanent": false
+    },
+    {
+      "source": "/presentaci%C3%B3n",
+      "destination": "/presentacion",
+      "permanent": false
+    }
+  ]
 }
