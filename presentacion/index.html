@@ -81,6 +81,13 @@ h1 em{font-style:normal;color:#9A6A00}
 .qr-caja{padding:18px;border-radius:28px;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 .qr{display:block;width:300px;height:300px}
 .qr-txt{margin-top:18px;font-size:26px;font-weight:600;color:var(--suave)}
+.s-gracias .izq{align-items:flex-start;text-align:left;max-width:800px}
+.s-gracias h2{font-size:96px}
+.s-gracias .bajada{font-size:34px;max-width:21em}
+.equis{display:flex;align-items:center;gap:16px;margin-bottom:26px;font:700 32px var(--titulo);color:var(--sol)}
+.equis img{width:76px;height:76px}
+.qr-txt a{color:var(--sol);font-weight:800}
+.qr-txt a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* 2 · Órbita */
 .dos{display:grid;grid-template-columns:680px 1fr;align-items:center;gap:40px}
@@ -338,6 +345,18 @@ h1 em{font-style:normal;color:#9A6A00}
 <div class="col in" style="--i:10">
 <div class="qr-caja"><svg class="qr" role="img" aria-label="Código QR de argentinadev.vercel.app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 330" class="segno"><g transform="scale(10)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#0c1220" d="M2 2.5h7m4 0h2m1 0h2m1 0h2m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m6 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m2 0h2m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m4 0h2m1 0h1m1 0h1m-20 1h1m1 0h4m1 0h1m4 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m-28 1h2m2 0h2m5 0h4m1 0h1m1 0h2m3 0h5m-26 1h3m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m3 0h3m2 0h1m-26 1h2m1 0h1m2 0h2m4 0h2m1 0h2m2 0h1m3 0h2m2 0h1m-29 1h1m1 0h1m3 0h2m1 0h2m3 0h3m2 0h1m1 0h2m2 0h1m1 0h1m-28 1h1m2 0h3m1 0h1m4 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-28 1h1m2 0h5m2 0h6m1 0h3m1 0h2m1 0h1m2 0h1m-29 1h3m2 0h1m1 0h3m2 0h1m1 0h2m4 0h3m1 0h5m-26 1h1m2 0h1m1 0h2m3 0h2m5 0h1m4 0h1m1 0h1m-28 1h2m1 0h3m1 0h2m7 0h1m2 0h3m2 0h2m-26 1h3m1 0h1m1 0h1m1 0h4m1 0h4m2 0h1m3 0h1m2 0h1m1 0h1m-29 1h2m2 0h2m1 0h1m2 0h3m5 0h1m1 0h4m2 0h3m-29 1h2m1 0h4m2 0h2m2 0h1m1 0h3m1 0h6m1 0h1m-19 1h2m1 0h2m2 0h1m4 0h1m3 0h3m-27 1h7m3 0h1m2 0h8m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h1m4 0h1m2 0h5m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m2 0h6m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h3m9 0h1m2 0h2m-28 1h1m1 0h3m1 0h1m6 0h4m3 0h2m1 0h6m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h7m2 0h1m1 0h1m1 0h1m1 0h1m3 0h6"/></g></svg></div>
 <p class="qr-txt">Escaneá y sumá tu comunidad</p>
+</div>
+</section>
+<!-- Agradecimiento a quien presta el espacio. Para otra charla, cambiá el nombre, el texto y el QR (o borrá la diapositiva). -->
+<section class="slide centro s-cierre s-gracias" data-tema="noche" aria-label="Gracias, AI Tacos">
+<div class="col izq">
+<p class="equis in"><img src="/brand/sol.webp" alt="" width="76" height="76">Argentina.dev × AI Tacos</p>
+<h2 class="in" style="--i:2">Gracias por el espacio, AI Tacos.</h2>
+<p class="bajada in" style="--i:4">Por recibir a la red en su meetup de Buenos Aires y dejarnos contar lo que hacen las comunidades de todo el país.</p>
+</div>
+<div class="col in" style="--i:6">
+<div class="qr-caja"><svg class="qr" role="img" aria-label="Código QR de aitacos.io" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 290" class="segno"><g transform="scale(10)"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#0c1220" d="M2 2.5h7m1 0h2m2 0h1m1 0h1m3 0h7m-25 1h1m5 0h1m1 0h4m1 0h2m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m6 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h3m6 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h3m3 0h2m-16 1h1m4 0h4m2 0h1m4 0h1m5 0h2m-25 1h1m4 0h1m1 0h2m2 0h1m1 0h4m2 0h5m-21 1h1m2 0h2m1 0h1m3 0h4m2 0h1m1 0h1m1 0h2m-25 1h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h2m2 0h1m2 0h1m-25 1h2m1 0h1m1 0h6m1 0h2m1 0h1m2 0h2m4 0h1m-25 1h1m1 0h3m4 0h1m2 0h2m1 0h3m1 0h1m3 0h1m-24 1h1m3 0h1m1 0h3m2 0h1m1 0h9m1 0h2m-25 1h1m3 0h1m2 0h1m1 0h4m2 0h1m2 0h2m1 0h2m1 0h1m-25 1h1m2 0h1m1 0h2m2 0h1m2 0h3m1 0h5m1 0h1m-15 1h3m2 0h2m1 0h1m3 0h1m-21 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m4 0h1m1 0h4m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h7m1 0h1m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m5 0h2m1 0h1m-25 1h1m5 0h1m1 0h1m2 0h1m4 0h1m1 0h3m3 0h1m-25 1h7m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1"/></g></svg></div>
+<p class="qr-txt">Conocé AI Tacos en <a href="https://aitacos.io" target="_blank" rel="noopener">aitacos.io</a></p>
 </div>
 </section>
 </div>
