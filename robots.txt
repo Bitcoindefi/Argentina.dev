@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
-Sitemap: https://argentinadev.vercel.app/sitemap.xml
+Sitemap: https://argentinadev.com/sitemap.xml
