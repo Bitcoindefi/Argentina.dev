@@ -90,7 +90,7 @@ export default async function handler(req, res) {
       contentType: 'application/json',
       addRandomSuffix: true,
     });
-    try { await avisar(d, req.headers.host || 'argentinadev.vercel.app'); } catch (e) { console.error('No salió el aviso', e); }
+    try { await avisar(d, req.headers.host || 'argentinadev.com'); } catch (e) { console.error('No salió el aviso', e); }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('No se pudo guardar la solicitud', e);

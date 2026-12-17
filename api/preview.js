@@ -12,7 +12,7 @@ const SITIOS = {
   aitacos: 'https://aitacos.io/',
 };
 
-const UA = 'Mozilla/5.0 (compatible; ArgentinaDevPreview/1.0; +https://argentinadev.vercel.app)';
+const UA = 'Mozilla/5.0 (compatible; ArgentinaDevPreview/1.0; +https://argentinadev.com)';
 const MAX_HTML = 600_000;
 const MAX_IMG = 3_000_000;
 const UNA_SEMANA = 60 * 60 * 24 * 7;

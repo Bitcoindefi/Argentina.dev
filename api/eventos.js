@@ -23,7 +23,7 @@ const FUENTES = [
   { id: 'devopsmza', n: 'devs & dev-ops Mendoza', lugar: 'Mendoza', urls: ['https://www.meetup.com/es/dev-dev-ops-Mendoza/events/'] },
 ];
 
-const UA = 'Mozilla/5.0 (compatible; ArgentinaDevEventos/1.0; +https://argentinadev.vercel.app)';
+const UA = 'Mozilla/5.0 (compatible; ArgentinaDevEventos/1.0; +https://argentinadev.com)';
 const MAX_HTML = 1_500_000;
 const MAX_LUMA = 20; // links a Luma que se siguen por comunidad
 const TRES_HORAS = 60 * 60 * 3;

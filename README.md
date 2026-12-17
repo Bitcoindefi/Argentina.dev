@@ -2,7 +2,7 @@
 
 La red que une a las comunidades .dev de todas las provincias argentinas.
 
-**Sitio:** https://argentinadev.vercel.app
+**Sitio:** https://argentinadev.com
 
 ## Qué hay acá
 
@@ -33,7 +33,7 @@ La red que une a las comunidades .dev de todas las provincias argentinas.
 
 Para anunciar un evento a mano, copiá un `<article class="prox">` dentro de `#proximos` y cambiá la fecha visible, `data-fin` (AAAA-MM-DD) y `data-donde` (comunidad y ciudad). Cuando pasa esa fecha, el evento baja solo a la lista `.agenda` de eventos que ya pasaron. Para sumar directo un evento pasado, agregá un `<li>` en `.agenda`. En `mapa/globo.js` cada evento lleva `i` (AAAA-MM-DD): se marca como próximo solo mientras esa fecha no pasó.
 
-También se puede usar el formulario del sitio: https://argentinadev.vercel.app/#sumar
+También se puede usar el formulario del sitio: https://argentinadev.com/#sumar
 
 ## Formulario
 
@@ -50,7 +50,7 @@ También se puede usar el formulario del sitio: https://argentinadev.vercel.app/
 
 ## Panel de solicitudes (/admin)
 
-https://argentinadev.vercel.app/admin muestra lo que llega por el formulario: comunidad, provincia, descripción y datos de contacto, con las nuevas marcadas desde la última visita.
+https://argentinadev.com/admin muestra lo que llega por el formulario: comunidad, provincia, descripción y datos de contacto, con las nuevas marcadas desde la última visita.
 
 Para habilitarlo, agregá en Vercel (Settings → Environment Variables) la variable `ADMIN_PASSWORD` con una clave de 12 caracteres o más y volvé a desplegar. Sin esa variable el panel queda cerrado. No la subas al repo ni la compartas por chat.
 
